@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "node scripts/generate-locale-files.mjs && node scripts/generate-daily-astro.mjs && node scripts/generate-sitemap.mjs && vite build && npx --yes tsx scripts/prerender-seo.mjs",
     "astro:daily": "node scripts/generate-daily-astro.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "node server.mjs"
   },
   "dependencies": {
     "astronomy-engine": "^2.1.19",

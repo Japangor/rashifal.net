@@ -8,7 +8,10 @@ import { fileURLToPath } from "url";
 import { MYTHOLOGY, TOP_LOCALES } from "./mythology-data.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
-const outRoot = join(root, "..", "public", "astro", "daily");
+const outRoot =
+  process.env.ASTRO_DAILY_ROOT || join(root, "..", "public", "astro", "daily");
+const manifestPath =
+  process.env.ASTRO_MANIFEST_PATH || join(root, "..", "public", "astro", "manifest.json");
 
 const SIGNS = [
   "mesh", "vrishabh", "mithun", "kark", "singh", "kanya", "tula", "vrishchik", "dhanu", "makar", "kumbh", "meen",
@@ -38,8 +41,8 @@ function addDays(base, n) {
   return d.toISOString().slice(0, 10);
 }
 
-const PAST = 21;
-const FUTURE = 7;
+const PAST = Number(process.env.PAST_DAYS || 21);
+const FUTURE = Number(process.env.FUTURE_DAYS || 90);
 const today = new Date();
 const dates = [];
 for (let i = -PAST; i <= FUTURE; i++) dates.push(addDays(today, i));
@@ -76,5 +79,6 @@ for (const date of dates) {
 }
 
 const manifest = { generatedAt: new Date().toISOString(), dates, locales: TOP_LOCALES, signs: SIGNS, files };
-writeFileSync(join(root, "..", "public", "astro", "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+mkdirSync(dirname(manifestPath), { recursive: true });
+writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
 console.log(`daily-astro: ${files} JSON files (${dates.length} days × ${TOP_LOCALES.length} locales × ${SIGNS.length} signs)`);

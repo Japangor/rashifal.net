@@ -28,7 +28,7 @@ export function SignGrid({ period = "daily", compact }: Props) {
         <li key={s.id}>
           <Link
             to={path(`/rashifal/${s.id}${suffix}`)}
-            className="flex flex-col items-center rounded-xl border border-cosmos-line bg-cosmos-card/80 px-2 py-3 hover:border-saffron/50 hover:bg-saffron/5 transition-colors text-center"
+            className="flex flex-col items-center rounded-xl border border-cosmos-line bg-cosmos-card/80 px-2 py-3 text-center transition-all duration-200 hover:border-saffron/60 hover:bg-saffron/10 hover:shadow-md hover:shadow-saffron/10 hover:-translate-y-0.5 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-saffron"
           >
             <span className="text-2xl" aria-hidden>
               {s.symbol}

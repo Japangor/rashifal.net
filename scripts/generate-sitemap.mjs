@@ -1,4 +1,6 @@
 import { writeFileSync } from "fs";
+import { dirname, join } from "path";
+import { fileURLToPath } from "url";
 
 const BASE = "https://rashifal.net";
 const SIGNS = [
@@ -13,10 +15,10 @@ const LOCALES = [
 
 const TOP = ["hi", "en", "bn", "te", "ta", "mr", "gu", "pa"];
 
-function recentDates(n) {
+function dateWindow(pastDays, futureDays) {
   const out = [];
   const t = new Date();
-  for (let i = 0; i < n; i++) {
+  for (let i = -futureDays; i <= pastDays; i++) {
     const d = new Date(t);
     d.setUTCDate(d.getUTCDate() - i);
     out.push(d.toISOString().slice(0, 10));
@@ -24,7 +26,9 @@ function recentDates(n) {
   return out;
 }
 
-const DINANK_DAYS = recentDates(14);
+const DINANK_PAST = Number(process.env.DINANK_PAST || 14);
+const DINANK_FUTURE = Number(process.env.DINANK_FUTURE || process.env.FUTURE_DAYS || 90);
+const DINANK_DAYS = dateWindow(DINANK_PAST, DINANK_FUTURE);
 
 const CORE = [
   "/",
@@ -82,5 +86,7 @@ ${urls
 </urlset>
 `;
 
-writeFileSync(new URL("../public/sitemap.xml", import.meta.url), xml);
-console.log(`sitemap: ${urls.length} urls (${LOCALES.length} locales)`);
+const defaultSitemap = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "sitemap.xml");
+const outPath = process.env.SITEMAP_OUT || defaultSitemap;
+writeFileSync(outPath, xml);
+console.log(`sitemap: ${urls.length} urls (${LOCALES.length} locales, ${DINANK_DAYS.length} dinank days)`);

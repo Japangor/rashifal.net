@@ -21,6 +21,10 @@
     "quickTomorrow": "कल का राशिफल",
     "quickWeekly": "साप्ताहिक",
     "quickNameRashi": "नाम से राशि",
+    "toolOpen": "खोलें",
+    "toolKundliHint": "जन्म विवरण से लग्न कुंडली — मुफ्त, तुरंत।",
+    "toolTodayHint": "आज का राशिफल — सभी १२ राशियाँ एक क्लिक में।",
+    "toolNameHint": "नाम के अक्षर या तिथि से राशि खोजें।",
     "featuresTitle": "Rashifal.net पर क्या मिलता है",
     "features": [
       { "title": "12 चंद्र राशियाँ", "desc": "मेष से मीन — पश्चिमी सूर्य राशि नहीं, चंद्र राशि पर केंद्रित।" },

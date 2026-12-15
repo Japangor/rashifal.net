@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { PanchangBar } from "../components/PanchangBar";
 import { SignGrid } from "../components/SignGrid";
+import { ToolStrip } from "../components/ToolStrip";
 import { SeoFaq } from "../components/SeoFaq";
 import { AdsterraSlot } from "../components/ads/AdsterraSlot";
 import { useI18n } from "../i18n/context";
@@ -50,6 +51,8 @@ export function HomePage() {
         </div>
 
         <PanchangBar />
+
+        <ToolStrip />
 
         <div className="flex flex-wrap justify-center gap-2 text-sm">
           <Quick href={path("/rashifal/aaj-ka-rashifal")} primary>

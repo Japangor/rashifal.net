@@ -31,6 +31,10 @@ export type AppMessages = {
     quickNameRashi: string;
     featuresTitle: string;
     features: { title: string; desc: string }[];
+    toolOpen?: string;
+    toolKundliHint?: string;
+    toolTodayHint?: string;
+    toolNameHint?: string;
     faqTitle: string;
     faq: { q: string; a: string }[];
   };

@@ -21,6 +21,10 @@
     "quickTomorrow": "Tomorrow",
     "quickWeekly": "Weekly",
     "quickNameRashi": "Sign by name",
+    "toolOpen": "Open",
+    "toolKundliHint": "Free lagna chart from birth details—in your browser.",
+    "toolTodayHint": "Today's horoscope for all 12 signs.",
+    "toolNameHint": "Find your sign from name letters or birth date.",
     "featuresTitle": "What you get on Rashifal.net",
     "features": [
       { "title": "12 Moon signs", "desc": "Aries (Mesh) through Pisces (Meen)—Chandra rashi focused, not Western sun sign only." },
