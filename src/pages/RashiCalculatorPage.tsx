@@ -38,7 +38,7 @@ export function RashiCalculatorPage() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={c.namePlaceholder}
-            className="w-full rounded-xl bg-cosmos border border-cosmos-line px-3 py-2 text-sm"
+            className="w-full rounded-xl bg-cosmos border border-cosmos-line px-3 py-2 text-sm focus:border-saffron/50 focus:outline-none focus:ring-2 focus:ring-saffron/20"
           />
           {fromName && <Result signId={fromName.id} note={c.nameNote} />}
         </div>
@@ -48,7 +48,7 @@ export function RashiCalculatorPage() {
             type="date"
             value={dob}
             onChange={(e) => setDob(e.target.value)}
-            className="w-full rounded-xl bg-cosmos border border-cosmos-line px-3 py-2 text-sm"
+            className="w-full rounded-xl bg-cosmos border border-cosmos-line px-3 py-2 text-sm focus:border-saffron/50 focus:outline-none focus:ring-2 focus:ring-saffron/20"
           />
           {fromDob && <Result signId={fromDob.id} note={c.dobResultNote} />}
         </div>

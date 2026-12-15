@@ -1,6 +1,7 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import type { HoroscopeReading } from "../lib/horoscopeEngine";
 import type { ZodiacSign } from "../lib/signs";
+import { ScoreBars } from "./ScoreBars";
 import { useI18n } from "../i18n/context";
 
 type Props = {
@@ -44,19 +45,7 @@ export function HoroscopeCard({ sign, reading, slug }: Props) {
       <p className="text-stone-200 leading-relaxed font-medium">{reading.summary}</p>
       <p className="text-stone-300 leading-relaxed text-sm">{reading.body}</p>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-        {scoreLabels.map(({ key, label }) => (
-          <div key={key}>
-            <div className="flex justify-between text-[10px] text-stone-400 mb-1">
-              <span>{label}</span>
-              <span>{reading.scores[key]}%</span>
-            </div>
-            <div className="score-bar">
-              <div className="score-fill" style={{ width: `${reading.scores[key]}%` }} />
-            </div>
-          </div>
-        ))}
-      </div>
+      <ScoreBars scores={reading.scores} labels={scoreLabels} />
 
       <div className="block rounded-xl bg-saffron/10 border border-saffron/30 px-4 py-3 text-sm text-amber-100">
         <span className="font-semibold text-saffron">{t.upayLabel}: </span>
@@ -64,7 +53,7 @@ export function HoroscopeCard({ sign, reading, slug }: Props) {
       </div>
 
       <div className="flex flex-wrap gap-2 text-xs pt-1">
-        <Tab to={path(`/rashifal/${slug}`)} label={t.tabs.today} />
+        <Tab to={path(`/rashifal/${slug}`)} label={t.tabs.today} end />
         <Tab to={path(`/rashifal/${slug}/kal`)} label={t.tabs.tomorrow} />
         <Tab to={path(`/rashifal/${slug}/saptahik`)} label={t.tabs.weekly} />
         <Tab to={path(`/rashifal/${slug}/prem`)} label={t.tabs.love} />
@@ -74,10 +63,20 @@ export function HoroscopeCard({ sign, reading, slug }: Props) {
   );
 }
 
-function Tab({ to, label }: { to: string; label: string }) {
+function Tab({ to, label, end }: { to: string; label: string; end?: boolean }) {
   return (
-    <Link to={to} className="px-3 py-1 rounded-full border border-cosmos-line hover:border-saffron/40">
+    <NavLink
+      to={to}
+      end={end}
+      className={({ isActive }) =>
+        `px-3 py-1 rounded-full border transition-colors ${
+          isActive
+            ? "border-saffron bg-saffron/15 text-saffron font-medium"
+            : "border-cosmos-line hover:border-saffron/40 text-stone-300"
+        }`
+      }
+    >
       {label}
-    </Link>
+    </NavLink>
   );
 }

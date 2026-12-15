@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
+import { HomeHero } from "../components/HomeHero";
 import { PanchangBar } from "../components/PanchangBar";
-import { SignGrid } from "../components/SignGrid";
+import { SignExplorer } from "../components/SignExplorer";
 import { ToolStrip } from "../components/ToolStrip";
 import { SeoFaq } from "../components/SeoFaq";
 import { AdsterraSlot } from "../components/ads/AdsterraSlot";
@@ -44,27 +44,36 @@ export function HomePage() {
         <script type="application/ld+json">{JSON.stringify(JSON_LD)}</script>
       </Helmet>
 
-      <section className="space-y-6">
-        <div className="text-center space-y-2">
-          <h1 className="text-2xl md:text-3xl font-bold text-white">{h.h1}</h1>
-          <p className="text-stone-400 text-sm max-w-xl mx-auto">{h.intro}</p>
-        </div>
-
+      <section className="space-y-8">
+        <HomeHero />
         <PanchangBar />
-
         <ToolStrip />
 
-        <div className="flex flex-wrap justify-center gap-2 text-sm">
-          <Quick href={path("/rashifal/aaj-ka-rashifal")} primary>
-            {h.quickToday}
-          </Quick>
-          <Quick href={path("/rashifal/kal-ka-rashifal")}>{h.quickTomorrow}</Quick>
-          <Quick href={path("/rashifal/saptahik")}>{h.quickWeekly}</Quick>
-          <Quick href={path("/rashi-kaise-jane")}>{h.quickNameRashi}</Quick>
+        <div className="space-y-4">
+          <h2 className="text-lg font-semibold text-center text-white">{h.pickSign}</h2>
+          <SignExplorer />
         </div>
 
-        <h2 className="text-lg font-semibold text-center">{h.pickSign}</h2>
-        <SignGrid />
+        <div className="flex flex-wrap justify-center gap-2 text-sm">
+          <Link
+            to={path("/rashifal/kal-ka-rashifal")}
+            className="px-4 py-2 rounded-full border border-cosmos-line text-stone-200 hover:border-saffron/50"
+          >
+            {h.quickTomorrow}
+          </Link>
+          <Link
+            to={path("/rashifal/saptahik")}
+            className="px-4 py-2 rounded-full border border-cosmos-line text-stone-200 hover:border-saffron/50"
+          >
+            {h.quickWeekly}
+          </Link>
+          <Link
+            to={path("/rashi-kaise-jane")}
+            className="px-4 py-2 rounded-full border border-cosmos-line text-stone-200 hover:border-saffron/50"
+          >
+            {h.quickNameRashi}
+          </Link>
+        </div>
 
         <section className="rounded-2xl border border-cosmos-line bg-cosmos-card/40 p-5 space-y-4">
           <h2 className="text-lg font-semibold text-center">{h.featuresTitle}</h2>
@@ -84,28 +93,5 @@ export function HomePage() {
         <SeoFaq />
       </section>
     </>
-  );
-}
-
-function Quick({
-  href,
-  children,
-  primary,
-}: {
-  href: string;
-  children: ReactNode;
-  primary?: boolean;
-}) {
-  return (
-    <Link
-      to={href}
-      className={
-        primary
-          ? "px-4 py-2 rounded-full bg-saffron text-cosmos font-semibold"
-          : "px-4 py-2 rounded-full border border-cosmos-line text-stone-200"
-      }
-    >
-      {children}
-    </Link>
   );
 }

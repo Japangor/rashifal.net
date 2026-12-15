@@ -1,4 +1,6 @@
-import { Link, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet } from "react-router-dom";
+import { MobileDock } from "./MobileDock";
+import { Starfield } from "./Starfield";
 import { Helmet } from "react-helmet-async";
 import { useI18n } from "../i18n/context";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -20,6 +22,7 @@ export function Layout() {
 
   return (
     <>
+      <Starfield />
       <Helmet>
         <html lang={meta.intl} dir={meta.dir} />
         <meta name="theme-color" content="#1a1033" />
@@ -37,13 +40,20 @@ export function Layout() {
           <div className="flex items-center gap-2">
             <nav className="hidden md:flex flex-wrap gap-1 text-sm">
               {NAV.map((n) => (
-                <Link
+                <NavLink
                   key={n.to}
                   to={n.to}
-                  className="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-white hover:bg-white/5"
+                  end={n.to === path("/")}
+                  className={({ isActive }) =>
+                    `px-2.5 py-1.5 rounded-lg transition-colors ${
+                      isActive
+                        ? "text-saffron bg-saffron/10"
+                        : "text-stone-300 hover:text-white hover:bg-white/5"
+                    }`
+                  }
                 >
                   {n.label}
-                </Link>
+                </NavLink>
               ))}
             </nav>
             <LanguageSwitcher />
@@ -63,9 +73,10 @@ export function Layout() {
       </header>
       <AdRail />
       <AdNetworkScripts />
-      <main className="mx-auto max-w-5xl px-4 py-6 min-h-[70vh]">
+      <main className="relative z-10 mx-auto max-w-5xl px-4 py-6 min-h-[70vh] pb-24 md:pb-6">
         <Outlet />
       </main>
+      <MobileDock />
       <footer className="border-t border-cosmos-line/60 mt-8 py-8 text-center text-xs text-stone-400 px-4">
         <p>{messages.footer}</p>
         <p className="mt-2">

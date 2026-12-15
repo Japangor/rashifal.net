@@ -35,6 +35,10 @@ export type AppMessages = {
     toolKundliHint?: string;
     toolTodayHint?: string;
     toolNameHint?: string;
+    liveBadge?: string;
+    heroKundli?: string;
+    explorerHint?: string;
+    readFull?: string;
     faqTitle: string;
     faq: { q: string; a: string }[];
   };

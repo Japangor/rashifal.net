@@ -5,7 +5,7 @@ export function PanchangBar() {
   const { messages, meta } = useI18n();
   const p = panchangForDate(messages, meta.intl);
   return (
-    <div className="rounded-2xl border border-saffron/25 bg-gradient-to-r from-saffron/10 to-transparent px-4 py-3 text-sm">
+    <div className="rounded-2xl border border-saffron/25 bg-gradient-to-r from-saffron/10 via-jyoti/5 to-transparent px-4 py-3 text-sm shadow-inner shadow-saffron/5">
       <p className="font-medium text-saffron">
         {p.weekday} · {p.dateLine}
       </p>
