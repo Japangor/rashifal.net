@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-deva bg-cosmos text-stone-100 antialiased;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(245, 158, 11, 0.15), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(99, 102, 241, 0.12), transparent);
+}
+
+.score-bar {
+  @apply h-1.5 rounded-full bg-cosmos-line overflow-hidden;
+}
+.score-fill {
+  @apply h-full rounded-full bg-gradient-to-r from-amber-500 to-orange-400;
+}
