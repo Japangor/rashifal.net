@@ -52,7 +52,7 @@ export function HoroscopeCard({ sign, reading, slug }: Props) {
         {reading.upay}
       </div>
 
-      <div className="flex flex-wrap gap-2 text-xs pt-1">
+      <div className="flex gap-2 text-xs pt-1 overflow-x-auto snap-x snap-mandatory pb-1 -mx-1 px-1 scrollbar-none">
         <Tab to={path(`/rashifal/${slug}`)} label={t.tabs.today} end />
         <Tab to={path(`/rashifal/${slug}/kal`)} label={t.tabs.tomorrow} />
         <Tab to={path(`/rashifal/${slug}/saptahik`)} label={t.tabs.weekly} />
@@ -69,7 +69,7 @@ function Tab({ to, label, end }: { to: string; label: string; end?: boolean }) {
       to={to}
       end={end}
       className={({ isActive }) =>
-        `px-3 py-1 rounded-full border transition-colors ${
+        `shrink-0 snap-start px-3 py-2 sm:py-1 rounded-full border transition-colors touch-manipulation ${
           isActive
             ? "border-saffron bg-saffron/15 text-saffron font-medium"
             : "border-cosmos-line hover:border-saffron/40 text-stone-300"

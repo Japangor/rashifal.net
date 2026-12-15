@@ -5,6 +5,7 @@ import { PanchangBar } from "../components/PanchangBar";
 import { SignExplorer } from "../components/SignExplorer";
 import { ToolStrip } from "../components/ToolStrip";
 import { AppsPromo } from "../components/AppsPromo";
+import { MobileHomeGreeting } from "../components/MobileHomeGreeting";
 import { SeoFaq } from "../components/SeoFaq";
 import { AdsterraSlot } from "../components/ads/AdsterraSlot";
 import { useI18n } from "../i18n/context";
@@ -45,18 +46,23 @@ export function HomePage() {
         <script type="application/ld+json">{JSON.stringify(JSON_LD)}</script>
       </Helmet>
 
-      <section className="space-y-8">
-        <HomeHero />
-        <PanchangBar />
-        <ToolStrip />
-        <AppsPromo />
-
-        <div className="space-y-4">
-          <h2 className="text-lg font-semibold text-center text-white">{h.pickSign}</h2>
-          <SignExplorer />
+      <section className="space-y-6 md:space-y-8">
+        <div className="space-y-4 md:space-y-6 order-none">
+          <MobileHomeGreeting />
+          <PanchangBar />
+          <div className="space-y-3">
+            <h2 className="text-base sm:text-lg font-semibold text-white">{h.pickSign}</h2>
+            <SignExplorer />
+          </div>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-2 text-sm">
+        <div className="hidden md:block space-y-8">
+          <HomeHero />
+          <ToolStrip />
+          <AppsPromo />
+        </div>
+
+        <div className="hidden md:flex flex-wrap justify-center gap-2 text-sm">
           <Link
             to={path("/rashifal/kal-ka-rashifal")}
             className="px-4 py-2 rounded-full border border-cosmos-line text-stone-200 hover:border-saffron/50"
@@ -77,7 +83,7 @@ export function HomePage() {
           </Link>
         </div>
 
-        <section className="rounded-2xl border border-cosmos-line bg-cosmos-card/40 p-5 space-y-4">
+        <section className="hidden md:block rounded-2xl border border-cosmos-line bg-cosmos-card/40 p-5 space-y-4">
           <h2 className="text-lg font-semibold text-center">{h.featuresTitle}</h2>
           <ul className="grid sm:grid-cols-2 gap-3 text-sm">
             {h.features.map((f) => (
@@ -89,10 +95,28 @@ export function HomePage() {
           </ul>
         </section>
 
+        <div className="md:hidden pt-2">
+          <AdsterraSlot unit="320x50" className="mx-auto" />
+        </div>
         <AdsterraSlot unit="native" />
-        <AdsterraSlot unit="300x250" className="mx-auto" />
+        <AdsterraSlot unit="300x250" className="mx-auto hidden sm:block" />
 
-        <SeoFaq />
+        <details className="md:hidden rounded-2xl border border-cosmos-line/60 bg-cosmos-card/30 px-4 py-3">
+          <summary className="text-sm font-medium text-stone-300 cursor-pointer touch-manipulation">
+            {h.faqTitle}
+          </summary>
+          <dl className="mt-3 space-y-3 text-sm">
+            {h.faq.map((f) => (
+              <div key={f.q}>
+                <dt className="font-medium text-stone-200">{f.q}</dt>
+                <dd className="text-stone-400 mt-0.5 leading-relaxed">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+        <div className="hidden md:block">
+          <SeoFaq />
+        </div>
       </section>
     </>
   );

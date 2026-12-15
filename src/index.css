@@ -87,6 +87,20 @@ a, button {
   }
 }
 
+.sign-rail::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.sign-rail,
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.touch-manipulation {
+  touch-action: manipulation;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-twinkle,
   .animate-pulse-soft,

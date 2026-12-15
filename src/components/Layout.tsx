@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { MobileDock } from "./MobileDock";
+import { MobileOpenAppBar } from "./MobileOpenAppBar";
 import { Starfield } from "./Starfield";
 import { Helmet } from "react-helmet-async";
 import { useI18n } from "../i18n/context";
@@ -28,8 +29,8 @@ export function Layout() {
         <html lang={meta.intl} dir={meta.dir} />
         <meta name="theme-color" content="#1a1033" />
       </Helmet>
-      <header className="sticky top-0 z-40 border-b border-cosmos-line/80 bg-cosmos/90 backdrop-blur-lg">
-        <div className="mx-auto max-w-5xl px-4 py-3 flex items-center justify-between gap-3">
+      <header className="sticky top-0 z-40 border-b border-cosmos-line/80 bg-cosmos/95 backdrop-blur-xl md:bg-cosmos/90">
+        <div className="mx-auto max-w-5xl px-4 py-2.5 md:py-3 flex items-center justify-between gap-3">
           <Link to={path("/")} className="flex items-center gap-2 shrink-0">
             <span className="text-2xl" aria-hidden>
               ☉
@@ -60,25 +61,15 @@ export function Layout() {
             <LanguageSwitcher />
           </div>
         </div>
-        <nav className="md:hidden flex gap-1 overflow-x-auto px-3 pb-2 text-xs scrollbar-thin">
-          {NAV.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              className="shrink-0 px-2.5 py-1 rounded-full border border-cosmos-line text-stone-300"
-            >
-              {n.label}
-            </Link>
-          ))}
-        </nav>
       </header>
+      <MobileOpenAppBar />
       <AdRail />
       <AdNetworkScripts />
-      <main className="relative z-10 mx-auto max-w-5xl px-4 py-6 min-h-[70vh] pb-24 md:pb-6">
+      <main className="relative z-10 mx-auto max-w-5xl px-4 py-4 md:py-6 min-h-[70vh] pb-28 md:pb-6">
         <Outlet />
       </main>
       <MobileDock />
-      <footer className="border-t border-cosmos-line/60 mt-8 py-8 text-center text-xs text-stone-400 px-4">
+      <footer className="hidden md:block border-t border-cosmos-line/60 mt-8 py-8 text-center text-xs text-stone-400 px-4">
         <p>{messages.footer}</p>
         <p className="mt-2">
           <Link to={path("/apps")} className="text-stone-500 hover:text-stone-300">

@@ -7,9 +7,7 @@ export function AdRail() {
       <div className="hidden md:block">
         <AdsterraSlot unit="728x90" />
       </div>
-      <div className="md:hidden">
-        <AdsterraSlot unit="320x50" />
-      </div>
+      {/* Mobile: skip top banner — keeps app-like shell; ads stay in page body */}
     </div>
   );
 }

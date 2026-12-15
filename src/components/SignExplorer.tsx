@@ -27,20 +27,20 @@ export function SignExplorer() {
 
   return (
     <section className="space-y-4">
-      <p className="text-center text-sm text-stone-400">
+      <p className="text-center text-sm text-stone-400 hidden sm:block">
         {h.explorerHint ??
           "राशि टैप करें — नीचे आज का सार तुरंत दिखेगा (पूरा पेज खोलने के लिए बटन)"}
       </p>
 
-      <ul className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-12 gap-2">
+      <ul className="sign-rail flex gap-2 overflow-x-auto snap-x snap-mandatory pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-6 md:grid-cols-12 sm:overflow-visible">
         {SIGNS.map((s) => {
           const selected = s.id === active;
           return (
-            <li key={s.id}>
+            <li key={s.id} className="snap-center shrink-0 w-[4.25rem] sm:w-auto sm:shrink">
               <button
                 type="button"
                 onClick={() => setActive(s.id)}
-                className={`w-full flex flex-col items-center rounded-xl border px-1 py-2.5 text-center transition-all duration-200 ${
+                className={`w-full flex flex-col items-center rounded-2xl border px-1 py-3 sm:py-2.5 text-center transition-all duration-200 touch-manipulation min-h-[4.5rem] sm:min-h-0 ${
                   selected
                     ? "border-saffron bg-saffron/15 shadow-md shadow-saffron/15 scale-[1.02]"
                     : "border-cosmos-line bg-cosmos-card/60 hover:border-saffron/40 hover:bg-saffron/5"
@@ -61,7 +61,7 @@ export function SignExplorer() {
 
       <div
         key={active}
-        className="rounded-2xl border border-cosmos-line bg-cosmos-card/90 p-5 space-y-4 animate-fade-in"
+        className="rounded-3xl border border-cosmos-line bg-cosmos-card/95 p-4 sm:p-5 space-y-4 animate-fade-in shadow-xl shadow-black/20"
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-center gap-3">
