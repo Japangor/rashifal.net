@@ -7,6 +7,9 @@ import { SignPage } from "./pages/SignPage";
 import { RashiCalculatorPage } from "./pages/RashiCalculatorPage";
 import { GuideArticlePage, GuideIndexPage } from "./pages/GuidePage";
 import { PrivacyPage } from "./pages/PrivacyPage";
+import { KundliPage } from "./pages/KundliPage";
+import { SignKahaniPage } from "./pages/SignKahaniPage";
+import { SignDinankPage } from "./pages/SignDinankPage";
 
 function localizedRoutes() {
   return (
@@ -15,6 +18,9 @@ function localizedRoutes() {
       <Route path="rashifal/aaj-ka-rashifal" element={<HubPage kind="aaj" />} />
       <Route path="rashifal/kal-ka-rashifal" element={<HubPage kind="kal" />} />
       <Route path="rashifal/saptahik" element={<HubPage kind="saptahik" />} />
+      <Route path="kundli" element={<KundliPage />} />
+      <Route path="rashifal/:signId/kahani" element={<SignKahaniPage />} />
+      <Route path="rashifal/:signId/dinank/:date" element={<SignDinankPage />} />
       <Route path="rashifal/:signId/kal" element={<SignPage periodSuffix="kal" />} />
       <Route path="rashifal/:signId/saptahik" element={<SignPage periodSuffix="saptahik" />} />
       <Route path="rashifal/:signId/prem" element={<SignPage periodSuffix="prem" />} />

@@ -6,6 +6,7 @@
     "tomorrow": "Tomorrow",
     "weekly": "Weekly",
     "findRashi": "Find your sign",
+    "kundli": "Kundli",
     "guides": "Guides"
   },
   "footer": "Horoscopes are for general guidance—read by Moon sign (Chandra Rashi). For a personal chart, consult a jyotish.",
@@ -27,7 +28,9 @@
       { "title": "Love & monthly", "desc": "Dedicated love rashifal and monthly view for every sign." },
       { "title": "Panchang strip", "desc": "Indicative tithi and nakshatra for the day (confirm muhurat with a full panchang)." },
       { "title": "Rashi finder", "desc": "Guess Moon sign from naam akshar (first letter) or a simplified DOB hint." },
-      { "title": "30+ languages", "desc": "English, Hindi and scheduled Indian languages—switch anytime from the header." }
+      { "title": "30+ languages", "desc": "English, Hindi and scheduled Indian languages—switch anytime from the header." },
+      { "title": "Kundli maker", "desc": "Lahiri sidereal chart with lagna, Moon sign, nakshatra and North Indian layout—free in the browser." },
+      { "title": "Rashi stories", "desc": "Daily mythic tale per sign plus dated horoscope URLs in 8 languages—refreshed by scheduled jobs." }
     ],
     "faqTitle": "Frequently asked questions",
     "faq": [

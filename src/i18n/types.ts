@@ -14,6 +14,7 @@ export type AppMessages = {
     tomorrow: string;
     weekly: string;
     findRashi: string;
+    kundli: string;
     guides: string;
   };
   footer: string;

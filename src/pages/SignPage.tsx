@@ -19,7 +19,7 @@ function mapPeriod(p: RoutePeriod): HoroscopePeriod {
 
 export function SignPage({ periodSuffix }: { periodSuffix: RoutePeriod }) {
   const { signId = "" } = useParams();
-  const { messages, horoscope, meta, path, canonicalBase } = useI18n();
+  const { messages, horoscope, meta, path, canonicalBase, locale } = useI18n();
   const sign = signById(signId);
   if (!sign) return <Navigate to={path("/")} replace />;
 
@@ -53,6 +53,14 @@ export function SignPage({ periodSuffix }: { periodSuffix: RoutePeriod }) {
         <Link to={path("/rashifal/aaj-ka-rashifal")}>{messages.sign.breadcrumbHub}</Link> / {signName}
       </nav>
       <HoroscopeCard sign={sign} reading={reading} slug={sign.id} />
+      <p className="text-sm mt-4 flex flex-wrap gap-3">
+        <Link className="text-saffron" to={path(`/rashifal/${sign.id}/kahani`)}>
+          {locale === "en" ? "Today's mythic story" : "आज की पौराणिक कथा"}
+        </Link>
+        <Link className="text-saffron" to={path("/kundli")}>
+          {locale === "en" ? "Free kundli" : "मुफ्त कुंडली"}
+        </Link>
+      </p>
       <AdsterraSlot unit="300x250" />
       <p className="text-xs text-stone-500 mt-6 leading-relaxed">
         {messages.sign.nameLetters}: {sign.letters.join(", ")} · {messages.sign.datesNote}{" "}
