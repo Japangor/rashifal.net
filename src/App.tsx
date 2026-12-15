@@ -1,4 +1,5 @@
 import { Route, Routes } from "react-router-dom";
+import { GoogleAnalytics } from "./components/GoogleAnalytics";
 import { Layout } from "./components/Layout";
 import { DefaultLocaleOutlet, LocaleOutlet } from "./components/LocaleOutlet";
 import { HomePage } from "./pages/HomePage";
@@ -36,13 +37,16 @@ function localizedRoutes() {
 
 export default function App() {
   return (
-    <Routes>
+    <>
+      <GoogleAnalytics />
+      <Routes>
       <Route element={<DefaultLocaleOutlet />}>
         <Route element={<Layout />}>{localizedRoutes()}</Route>
       </Route>
       <Route path=":locale" element={<LocaleOutlet />}>
         <Route element={<Layout />}>{localizedRoutes()}</Route>
       </Route>
-    </Routes>
+      </Routes>
+    </>
   );
 }

@@ -21,6 +21,11 @@ export function PrivacyPage() {
         <p>
           Rashifal.net provides free horoscope content. We use third-party advertising to keep the site free.
         </p>
+        <h2 className="text-lg font-semibold text-white">Analytics</h2>
+        <p>
+          We use Google Analytics 4 (measurement ID G-GG1NNMT2E0) to understand traffic and improve the site. GA may set
+          cookies or use similar technologies as described in Google&apos;s privacy policy.
+        </p>
         <h2 className="text-lg font-semibold text-white">Advertising</h2>
         <p>
           We use Google AdSense (publisher ID {ADSENSE_CLIENT}) and Adsterra to show ads. These partners may use
