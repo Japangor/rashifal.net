@@ -1,0 +1,199 @@
+{
+  "lang": {
+    "siteLanguage": "తెలుగు"
+  },
+  "nav": {
+    "home": "Home",
+    "today": "Today's horoscope",
+    "tomorrow": "Tomorrow",
+    "weekly": "Weekly",
+    "findRashi": "Find your sign",
+    "guides": "Guides"
+  },
+  "footer": "Horoscopes are for general guidance—read by Moon sign (Chandra Rashi). For a personal chart, consult a jyotish.",
+  "home": {
+    "title": "Today's horoscope 2026 — 12 Moon signs | Rashifal.net",
+    "metaDescription": "Free horoscopes in English: daily, tomorrow, weekly, monthly and love. Pick your Moon sign from Aries to Pisces. Find sign by name letter.",
+    "h1": "తెలుగు — Today's horoscope by Moon sign",
+    "intro": "In Indian astrology, daily predictions are traditionally read for your Moon sign. Choose your rashi or use the first letter of your name.",
+    "pickSign": "Choose your sign",
+    "siteJsonLd": "Daily, weekly and love horoscopes for 12 Moon signs in English and Indian languages.",
+    "quickToday": "Today",
+    "quickTomorrow": "Tomorrow",
+    "quickWeekly": "Weekly",
+    "quickNameRashi": "Sign by name",
+    "featuresTitle": "What you get on Rashifal.net",
+    "features": [
+      {
+        "title": "12 Moon signs",
+        "desc": "Aries (Mesh) through Pisces (Meen)—Chandra rashi focused, not Western sun sign only."
+      },
+      {
+        "title": "Today, tomorrow, weekly",
+        "desc": "Hub pages plus per-sign readings with scores, remedy (upay), lucky number and colour."
+      },
+      {
+        "title": "Love & monthly",
+        "desc": "Dedicated love rashifal and monthly view for every sign."
+      },
+      {
+        "title": "Panchang strip",
+        "desc": "Indicative tithi and nakshatra for the day (confirm muhurat with a full panchang)."
+      },
+      {
+        "title": "Rashi finder",
+        "desc": "Guess Moon sign from naam akshar (first letter) or a simplified DOB hint."
+      },
+      {
+        "title": "30+ languages",
+        "desc": "తెలుగు, English, Hindi and scheduled Indian languages—switch anytime from the header."
+      }
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "q": "Should I read by name sign or birth Moon sign?",
+        "a": "Experts recommend daily predictions for your birth Moon sign. Without a kundli, choosing by the first letter of your name is a common practice."
+      },
+      {
+        "q": "Moon sign or sun sign?",
+        "a": "Rashifal.net focuses on Chandra rashi. Western sun signs are different—read accordingly."
+      },
+      {
+        "q": "How is the daily horoscope calculated?",
+        "a": "Classical jyotish uses transits, panchang and planetary positions. Here we offer educational seeded text; precise predictions need a birth chart."
+      },
+      {
+        "q": "Is the horoscope 100% accurate?",
+        "a": "Sign-based readings are general guidance. Personal dasha and birth time change outcomes."
+      }
+    ]
+  },
+  "hub": {
+    "aaj": {
+      "title": "Today's horoscope — all 12 signs | Rashifal.net",
+      "desc": "Today's horoscope from Aries to Pisces—health, wealth, love, career and remedies.",
+      "h1": "Today's horoscope — 12 signs"
+    },
+    "kal": {
+      "title": "Tomorrow's horoscope — how will tomorrow be?",
+      "desc": "Tomorrow's horoscope for all Moon signs.",
+      "h1": "Tomorrow's horoscope"
+    },
+    "saptahik": {
+      "title": "Weekly horoscope",
+      "desc": "This week's horoscope for all 12 Moon signs.",
+      "h1": "Weekly horoscope"
+    },
+    "pickSign": "Pick your Moon sign to read the full forecast."
+  },
+  "sign": {
+    "breadcrumbHome": "Home",
+    "breadcrumbHub": "Horoscope",
+    "nameLetters": "Name letters",
+    "datesNote": "Traditional date range (solar sign reference). For Moon sign, a birth chart is best.",
+    "upayLabel": "Remedy",
+    "luckyNumber": "Lucky number",
+    "luckyColor": "Colour",
+    "tabs": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "weekly": "Weekly",
+      "love": "Love",
+      "monthly": "Monthly"
+    }
+  },
+  "scores": {
+    "health": "Health",
+    "wealth": "Wealth",
+    "family": "Family",
+    "love": "Love",
+    "career": "Career",
+    "marriage": "Marriage"
+  },
+  "panchang": {
+    "tithiPrefix": "Tithi (indicative)",
+    "nakshatraPrefix": "Nakshatra (indicative)",
+    "note": "Indicative lunar panchang—verify exact tithi/muhurat with a panchang or astrologer."
+  },
+  "calculator": {
+    "title": "What is my rashi? — Name letter & birth date | Rashifal.net",
+    "metaDescription": "Find rashi from the first letter of your name or a birth-date hint. Aries to Pisces—free rashi calculator.",
+    "h1": "How to find your sign?",
+    "intro": "Name rashi (first letter) tells which Moon sign reading to open. Date hint is a simplified solar-style cue—a full kundli gives exact Chandra rashi.",
+    "byName": "By name (naam rashi)",
+    "namePlaceholder": "e.g. Anjali, Rahul…",
+    "nameNote": "By first letter of name",
+    "byDob": "By birth date (hint)",
+    "dobNote": "Simplified solar-sign style hint",
+    "readHoroscope": "Read horoscope",
+    "letterTableTitle": "Name letters for 12 signs",
+    "dobResultNote": "Date-range hint — birth chart recommended for Moon sign"
+  },
+  "guide": {
+    "indexTitle": "Jyotish guides | Rashifal.net",
+    "indexDesc": "Articles on rashifal, Moon sign and daily predictions in Hindi and English.",
+    "indexH1": "Astrology guides"
+  },
+  "signs": {
+    "mesh": {
+      "name": "మేషం",
+      "dates": "21 Mar – 19 Apr"
+    },
+    "vrishabh": {
+      "name": "వృషభం",
+      "dates": "20 Apr – 20 May"
+    },
+    "mithun": {
+      "name": "మిథునం",
+      "dates": "21 May – 20 Jun"
+    },
+    "kark": {
+      "name": "కర్కాటకం",
+      "dates": "21 Jun – 22 Jul"
+    },
+    "singh": {
+      "name": "సింహం",
+      "dates": "23 Jul – 22 Aug"
+    },
+    "kanya": {
+      "name": "కన్య",
+      "dates": "23 Aug – 22 Sep"
+    },
+    "tula": {
+      "name": "తులా",
+      "dates": "23 Sep – 22 Oct"
+    },
+    "vrishchik": {
+      "name": "వృశ్చికం",
+      "dates": "23 Oct – 21 Nov"
+    },
+    "dhanu": {
+      "name": "ధనుస్సు",
+      "dates": "22 Nov – 21 Dec"
+    },
+    "makar": {
+      "name": "మకరం",
+      "dates": "22 Dec – 19 Jan"
+    },
+    "kumbh": {
+      "name": "కుంభం",
+      "dates": "20 Jan – 18 Feb"
+    },
+    "meen": {
+      "name": "మీనం",
+      "dates": "19 Feb – 20 Mar"
+    }
+  },
+  "meta": {
+    "signRashiSuffix": "rashi",
+    "metaDescriptionPeriod": {
+      "daily": "Today's",
+      "tomorrow": "Tomorrow's",
+      "weekly": "Weekly",
+      "love": "Love",
+      "monthly": "Monthly"
+    },
+    "metaDescriptionTail": "— health, wealth, career, love & remedies. Read free on rashifal.net."
+  }
+}

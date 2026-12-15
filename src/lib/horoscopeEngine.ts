@@ -1,3 +1,5 @@
+import type { HoroscopePack } from "../i18n/types";
+import type { AppMessages } from "../i18n/types";
 import type { HoroscopePeriod, SignId } from "./signs";
 import { signById } from "./signs";
 
@@ -11,38 +13,15 @@ export type CategoryScores = {
 };
 
 export type HoroscopeReading = {
-  titleHi: string;
+  title: string;
   dateLabel: string;
   summary: string;
   body: string;
   upay: string;
   luckyNumber: number;
-  luckyColorHi: string;
+  luckyColor: string;
   scores: CategoryScores;
 };
-
-const COLORS = ["लाल", "पीला", "हरा", "नीला", "सफ़ेद", "गुलाबी", "क्रीम", "नारंगी", "बैंगनी"];
-const OPENERS = [
-  "आज का दिन संतुलन बनाए रखने के लिए उपयोगी है।",
-  "ग्रहों की चाल आज थोड़ा तेज़ महसूस हो सकती है — धैर्य रखें।",
-  "नए अवसर दरवाज़ा खटखटा सकते हैं, लेकिन सोच-समझकर कदम बढ़ाएं।",
-  "आत्मविश्वास मज़बूत रहेगा; छोटी जिम्मेदारियाँ सहज लगेंगी।",
-];
-const BODY_BITS = [
-  "कार्यक्षेत्र में सहकर्मियों से सहयोग मिल सकता है। लंबित काम आगे बढ़ सकते हैं।",
-  "परिवार में बातचीत से मतभेद दूर होंगे। किसी वरिष्ठ की सलाह काम आ सकती है।",
-  "खर्चों पर नियंत्रण रखें; अनावश्यक खरीदारी टालें। छोटी बचत का मनोबल बढ़ेगा।",
-  "प्रेम संबंधों में मधुरता बनी रहेगी। एक ईमानदार बातचीत रिश्ते को मज़बूत करेगी।",
-  "स्वास्थ्य ठीक रहेगा, पर थकान महसूस हो तो आराम न लें। हल्का व्यायाम लाभकारी है।",
-  "विवाहित जीवन में सहयोगात्मक माहौल रहेगा; साथ में समय बिताना शुभ रहेगा।",
-];
-const UPAY = [
-  "सुबह स्नान के पानी में थोड़ा हल्दी मिलाकर स्नान करें; मानसिक शांति मिलती है।",
-  "घर के मुख्य द्वार पर दीपक जलाएं; सकारात्मक ऊर्जा बनी रहती है।",
-  "मंगलवार/गुरुवार को लाल/पीले वस्त्र दान करने की परंपरा शुभ मानी जाती है।",
-  "गाय को रोटी खिलाने या पक्षियों को दाना डालने से मन हल्का होता है।",
-  "शाम को 5 मिनट ध्यान या ओम का जाप करें।",
-];
 
 function hash(seed: string): number {
   let h = 2166136261;
@@ -57,8 +36,8 @@ function pick<T>(arr: T[], seed: number, i: number): T {
   return arr[(seed + i * 97) % arr.length];
 }
 
-function formatDateHi(d: Date): string {
-  return d.toLocaleDateString("hi-IN", {
+function formatDate(d: Date, intl: string): string {
+  return d.toLocaleDateString(intl, {
     weekday: "long",
     day: "numeric",
     month: "long",
@@ -75,36 +54,34 @@ function dateForPeriod(period: HoroscopePeriod, base = new Date()): Date {
   return d;
 }
 
-const PERIOD_LABEL: Record<HoroscopePeriod, string> = {
-  daily: "आज का राशिफल",
-  tomorrow: "कल का राशिफल",
-  weekly: "साप्ताहिक राशिफल",
-  monthly: "मासिक राशिफल",
-  love: "प्रेम राशिफल",
-};
+export function signLabel(messages: AppMessages, signId: SignId): string {
+  return messages.signs[signId].name;
+}
 
 export function generateReading(
   signId: SignId,
   period: HoroscopePeriod,
+  pack: HoroscopePack,
+  messages: AppMessages,
+  intl: string,
   refDate = new Date()
 ): HoroscopeReading {
   const sign = signById(signId)!;
+  const signName = messages.signs[signId].name;
   const d = dateForPeriod(period, refDate);
   const key = `${signId}|${period}|${d.toISOString().slice(0, 10)}`;
   const h = hash(key);
 
-  const loveTwist =
-    period === "love"
-      ? " रिश्तों में खुलकर बात करने का समय है; अंदर की बात कह दें।"
-      : "";
+  const loveTwist = period === "love" ? pack.loveTwist : "";
 
-  const opener = pick(OPENERS, h, 0);
-  const b1 = pick(BODY_BITS, h, 1);
-  const b2 = pick(BODY_BITS, h, 2);
-  const b3 = pick(BODY_BITS, h, 3);
+  const opener = pick(pack.openers, h, 0);
+  const b1 = pick(pack.bodyBits, h, 1);
+  const b2 = pick(pack.bodyBits, h, 2);
+  const b3 = pick(pack.bodyBits, h, 3);
 
-  const summary = `${sign.hi} राशि — ${opener}${loveTwist}`;
+  const summary = `${signName}${pack.summarySuffix} ${opener}${loveTwist}`.trim();
   const body = [b1, b2, b3].join(" ");
+  const periodLabel = pack.period[period];
 
   const scores: CategoryScores = {
     health: 55 + (h % 45),
@@ -116,29 +93,25 @@ export function generateReading(
   };
 
   return {
-    titleHi: `${PERIOD_LABEL[period]} — ${sign.hi} (${sign.en})`,
-    dateLabel: formatDateHi(d),
+    title: `${periodLabel} — ${signName} (${sign.en})`,
+    dateLabel: formatDate(d, intl),
     summary,
     body,
-    upay: pick(UPAY, h, 4),
+    upay: pick(pack.upay, h, 4),
     luckyNumber: 1 + (h % 9),
-    luckyColorHi: pick(COLORS, h, 5),
+    luckyColor: pick(pack.colors, h, 5),
     scores,
   };
 }
 
-export function metaDescription(signId: SignId, period: HoroscopePeriod): string {
+export function metaDescription(
+  signId: SignId,
+  period: HoroscopePeriod,
+  messages: AppMessages
+): string {
   const sign = signById(signId);
-  if (!sign) return "हिंदी राशिफल — चंद्र राशि अनुसार आज, कल, साप्ताहिक और प्रेम फल।";
-  const p =
-    period === "daily"
-      ? "आज का"
-      : period === "tomorrow"
-        ? "कल का"
-        : period === "weekly"
-          ? "साप्ताहिक"
-          : period === "love"
-            ? "प्रेम"
-            : "मासिक";
-  return `${p} राशिफल ${sign.hi} (${sign.en}) — स्वास्थ्य, धन, करियर, प्रेम और उपाय। rashifal.net पर निःशुल्क पढ़ें।`;
+  if (!sign) return messages.home.metaDescription;
+  const signName = messages.signs[signId]?.name ?? sign.en;
+  const p = messages.meta.metaDescriptionPeriod[period];
+  return `${p} ${messages.meta.signRashiSuffix} ${signName} (${sign.en}) ${messages.meta.metaDescriptionTail}`;
 }

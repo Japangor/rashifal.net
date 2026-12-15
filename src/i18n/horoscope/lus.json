@@ -1,0 +1,33 @@
+{
+  "colors": ["Red", "Yellow", "Green", "Blue", "White", "Pink", "Cream", "Orange", "Violet"],
+  "openers": [
+    "Today favours keeping balance in your routine.",
+    "Planetary movement may feel brisk—stay patient.",
+    "New opportunities may knock; move forward thoughtfully.",
+    "Confidence stays strong; small duties feel lighter."
+  ],
+  "bodyBits": [
+    "Colleagues may support you at work. Pending tasks can move ahead.",
+    "Family talks may clear misunderstandings. A senior's advice could help.",
+    "Watch spending; skip impulse buys. Small savings lift morale.",
+    "Love stays sweet; one honest chat strengthens the bond.",
+    "Health is generally fine—if tired, still rest. Light exercise helps.",
+    "Married life stays cooperative; shared time is auspicious."
+  ],
+  "upay": [
+    "Add a pinch of turmeric to bath water in the morning for calm.",
+    "Light a lamp at the main door for positive energy.",
+    "Donating red or yellow clothes on Tuesday/Thursday is considered auspicious.",
+    "Feeding birds or offering roti to a cow lightens the mind.",
+    "Spend five minutes in meditation or chant Om in the evening."
+  ],
+  "period": {
+    "daily": "Today's horoscope",
+    "tomorrow": "Tomorrow's horoscope",
+    "weekly": "Weekly horoscope",
+    "monthly": "Monthly horoscope",
+    "love": "Love horoscope"
+  },
+  "loveTwist": " A good day to speak openly in relationships.",
+  "summarySuffix": " sign —"
+}

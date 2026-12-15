@@ -1,25 +1,28 @@
 import { Helmet } from "react-helmet-async";
 import { Link, useParams } from "react-router-dom";
 import { GUIDES } from "../data/guides";
+import { useI18n } from "../i18n/context";
 
 export function GuideIndexPage() {
+  const { messages, path, canonicalBase } = useI18n();
+  const g = messages.guide;
   return (
     <>
       <Helmet>
-        <title>ज्योतिष गाइड — राशिफल, गोचर, चंद्र राशि | Rashifal.net</title>
-        <meta name="description" content="राशिफल क्या है, चंद्र राशि कैसे जानें, गोचर और पंचांग — हिंदी शैक्षिक लेख।" />
-        <link rel="canonical" href="https://rashifal.net/guide" />
+        <title>{g.indexTitle}</title>
+        <meta name="description" content={g.indexDesc} />
+        <link rel="canonical" href={`${canonicalBase}/guide`} />
       </Helmet>
-      <h1 className="text-2xl font-bold mb-4">ज्योतिष गाइड</h1>
+      <h1 className="text-2xl font-bold mb-4">{g.indexH1}</h1>
       <ul className="space-y-3">
-        {GUIDES.map((g) => (
-          <li key={g.slug}>
+        {GUIDES.map((guide) => (
+          <li key={guide.slug}>
             <Link
-              to={`/guide/${g.slug}`}
+              to={path(`/guide/${guide.slug}`)}
               className="block rounded-xl border border-cosmos-line bg-cosmos-card px-4 py-3 hover:border-saffron/40"
             >
-              <h2 className="font-semibold">{g.title}</h2>
-              <p className="text-xs text-stone-400 mt-1">{g.description}</p>
+              <h2 className="font-semibold">{guide.title}</h2>
+              <p className="text-xs text-stone-400 mt-1">{guide.description}</p>
             </Link>
           </li>
         ))}

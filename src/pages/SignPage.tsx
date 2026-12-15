@@ -4,6 +4,8 @@ import { HoroscopeCard } from "../components/HoroscopeCard";
 import { generateReading, metaDescription } from "../lib/horoscopeEngine";
 import type { HoroscopePeriod } from "../lib/signs";
 import { signById } from "../lib/signs";
+import { useI18n } from "../i18n/context";
+import { AdsterraSlot } from "../components/ads/AdsterraSlot";
 
 type RoutePeriod = "" | "kal" | "saptahik" | "prem" | "masik";
 
@@ -17,40 +19,44 @@ function mapPeriod(p: RoutePeriod): HoroscopePeriod {
 
 export function SignPage({ periodSuffix }: { periodSuffix: RoutePeriod }) {
   const { signId = "" } = useParams();
+  const { messages, horoscope, meta, path, canonicalBase } = useI18n();
   const sign = signById(signId);
-  if (!sign) return <Navigate to="/" replace />;
+  if (!sign) return <Navigate to={path("/")} replace />;
 
   const period = mapPeriod(periodSuffix);
-  const reading = generateReading(sign.id, period);
+  const reading = generateReading(sign.id, period, horoscope, messages, meta.intl);
 
-  const path =
-    periodSuffix === ""
-      ? `/rashifal/${sign.id}`
-      : `/rashifal/${sign.id}/${periodSuffix}`;
+  const routePath =
+    periodSuffix === "" ? `/rashifal/${sign.id}` : `/rashifal/${sign.id}/${periodSuffix}`;
 
   const articleLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: reading.titleHi,
+    headline: reading.title,
     datePublished: new Date().toISOString().slice(0, 10),
-    inLanguage: "hi-IN",
+    inLanguage: meta.intl,
     author: { "@type": "Organization", name: "Rashifal.net" },
   };
+
+  const signName = messages.signs[sign.id].name;
 
   return (
     <>
       <Helmet>
-        <title>{reading.titleHi} | Rashifal.net</title>
-        <meta name="description" content={metaDescription(sign.id, period)} />
-        <link rel="canonical" href={`https://rashifal.net${path}`} />
+        <title>{reading.title} | Rashifal.net</title>
+        <meta name="description" content={metaDescription(sign.id, period, messages)} />
+        <link rel="canonical" href={`${canonicalBase}${routePath}`} />
         <script type="application/ld+json">{JSON.stringify(articleLd)}</script>
       </Helmet>
       <nav className="text-xs text-stone-500 mb-4">
-        <Link to="/">होम</Link> / <Link to="/rashifal/aaj-ka-rashifal">राशिफल</Link> / {sign.hi}
+        <Link to={path("/")}>{messages.sign.breadcrumbHome}</Link> /{" "}
+        <Link to={path("/rashifal/aaj-ka-rashifal")}>{messages.sign.breadcrumbHub}</Link> / {signName}
       </nav>
       <HoroscopeCard sign={sign} reading={reading} slug={sign.id} />
+      <AdsterraSlot unit="300x250" />
       <p className="text-xs text-stone-500 mt-6 leading-relaxed">
-        नाम अक्षर: {sign.letters.join(", ")} · पारंपरिक तिथि सीमा (सूर्य राशि संदर्भ): {sign.datesHi}. चंद्र राशि के लिए जन्म कुंडली श्रेष्ठ है।
+        {messages.sign.nameLetters}: {sign.letters.join(", ")} · {messages.sign.datesNote}{" "}
+        {messages.signs[sign.id].dates}
       </p>
     </>
   );

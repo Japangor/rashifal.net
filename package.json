@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-sitemap.mjs && vite build && npx --yes tsx scripts/prerender-seo.mjs",
+    "build": "node scripts/generate-locale-files.mjs && node scripts/generate-sitemap.mjs && vite build && npx --yes tsx scripts/prerender-seo.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

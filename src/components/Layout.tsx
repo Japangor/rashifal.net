@@ -1,25 +1,31 @@
 import { Link, Outlet } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-
-const NAV = [
-  { to: "/", label: "होम" },
-  { to: "/rashifal/aaj-ka-rashifal", label: "आज का राशिफल" },
-  { to: "/rashifal/kal-ka-rashifal", label: "कल का राशिफल" },
-  { to: "/rashifal/saptahik", label: "साप्ताहिक" },
-  { to: "/rashi-kaise-jane", label: "राशि जानें" },
-  { to: "/guide", label: "ज्योतिष गाइड" },
-];
+import { useI18n } from "../i18n/context";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { AdRail } from "./ads/AdRail";
+import { AdNetworkScripts } from "./ads/AdNetworkScripts";
 
 export function Layout() {
+  const { messages, meta, path } = useI18n();
+
+  const NAV = [
+    { to: path("/"), label: messages.nav.home },
+    { to: path("/rashifal/aaj-ka-rashifal"), label: messages.nav.today },
+    { to: path("/rashifal/kal-ka-rashifal"), label: messages.nav.tomorrow },
+    { to: path("/rashifal/saptahik"), label: messages.nav.weekly },
+    { to: path("/rashi-kaise-jane"), label: messages.nav.findRashi },
+    { to: path("/guide"), label: messages.nav.guides },
+  ];
+
   return (
     <>
       <Helmet>
-        <html lang="hi" />
+        <html lang={meta.intl} dir={meta.dir} />
         <meta name="theme-color" content="#1a1033" />
       </Helmet>
       <header className="sticky top-0 z-40 border-b border-cosmos-line/80 bg-cosmos/90 backdrop-blur-lg">
         <div className="mx-auto max-w-5xl px-4 py-3 flex items-center justify-between gap-3">
-          <Link to="/" className="flex items-center gap-2 shrink-0">
+          <Link to={path("/")} className="flex items-center gap-2 shrink-0">
             <span className="text-2xl" aria-hidden>
               ☉
             </span>
@@ -27,17 +33,20 @@ export function Layout() {
               Rashifal<span className="text-saffron">.net</span>
             </span>
           </Link>
-          <nav className="hidden md:flex flex-wrap gap-1 text-sm">
-            {NAV.map((n) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                className="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-white hover:bg-white/5"
-              >
-                {n.label}
-              </Link>
-            ))}
-          </nav>
+          <div className="flex items-center gap-2">
+            <nav className="hidden md:flex flex-wrap gap-1 text-sm">
+              {NAV.map((n) => (
+                <Link
+                  key={n.to}
+                  to={n.to}
+                  className="px-2.5 py-1.5 rounded-lg text-stone-300 hover:text-white hover:bg-white/5"
+                >
+                  {n.label}
+                </Link>
+              ))}
+            </nav>
+            <LanguageSwitcher />
+          </div>
         </div>
         <nav className="md:hidden flex gap-1 overflow-x-auto px-3 pb-2 text-xs scrollbar-thin">
           {NAV.map((n) => (
@@ -51,12 +60,19 @@ export function Layout() {
           ))}
         </nav>
       </header>
+      <AdRail />
+      <AdNetworkScripts />
       <main className="mx-auto max-w-5xl px-4 py-6 min-h-[70vh]">
         <Outlet />
       </main>
       <footer className="border-t border-cosmos-line/60 mt-8 py-8 text-center text-xs text-stone-400 px-4">
-        <p>राशिफल सामान्य जानकारी हेतु है — चंद्र राशि के अनुसार पढ़ें। व्यक्तिगत कुंडली के लिए ज्योतिषी से सलाह लें।</p>
-        <p className="mt-2">© {new Date().getFullYear()} rashifal.net</p>
+        <p>{messages.footer}</p>
+        <p className="mt-2">
+          <Link to={path("/privacy")} className="text-stone-500 hover:text-stone-300">
+            Privacy
+          </Link>
+          {" · "}© {new Date().getFullYear()} rashifal.net
+        </p>
       </footer>
     </>
   );
