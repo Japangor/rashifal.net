@@ -1,15 +1,16 @@
 import { Link } from "react-router-dom";
 import { APP_SLUGS, appMarketing } from "../data/appMarketing";
+import { GooglePlayButton } from "./GooglePlayButton";
 import { useI18n } from "../i18n/context";
 
 /** Homepage marketing strip for RashiFal / Aaj Ka Rashifal app pages. */
 export function AppsPromo() {
   const { locale, path } = useI18n();
-  const title = locale === "hi" ? "मुफ्त ऐप — ब्राउज़र में" : "Free apps — in your browser";
+  const title = locale === "hi" ? "Android + वेब ऐप" : "Android + web app";
   const sub =
     locale === "hi"
-      ? "Play Store की जरूरत नहीं। होम स्क्रीन पर जोड़ें।"
-      : "No app store needed. Add to home screen.";
+      ? "Aaj Ka Rashifal: Kundli AI — Google Play। वेब पर 30+ भाषाएँ।"
+      : "Aaj Ka Rashifal: Kundli AI on Google Play. 30+ languages on the web.";
 
   return (
     <section className="rounded-2xl border border-jyoti/25 bg-gradient-to-r from-jyoti/10 to-transparent p-5">
@@ -18,7 +19,8 @@ export function AppsPromo() {
           <h2 className="text-lg font-semibold text-white">{title}</h2>
           <p className="text-xs text-stone-400 mt-1">{sub}</p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 items-center">
+          <GooglePlayButton compact label="Google Play" />
           {APP_SLUGS.map((slug) => {
             const app = appMarketing(locale, slug);
             return (

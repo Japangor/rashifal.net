@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { GooglePlayButton } from "./GooglePlayButton";
 import { useI18n } from "../i18n/context";
 
 export function HomeHero() {
@@ -42,6 +43,7 @@ export function HomeHero() {
           >
             {h.heroKundli ?? messages.nav.kundli}
           </Link>
+          <GooglePlayButton compact className="!py-2" label="Play" />
         </div>
       </div>
     </div>

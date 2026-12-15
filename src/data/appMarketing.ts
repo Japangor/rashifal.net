@@ -3,6 +3,8 @@ export type AppSlug = (typeof APP_SLUGS)[number];
 
 export type AppMarketing = {
   slug: AppSlug;
+  /** Primary action is Google Play (Android full app). */
+  playStorePrimary?: boolean;
   brandName: string;
   title: string;
   metaDescription: string;
@@ -34,10 +36,12 @@ const HI: Record<AppSlug, AppMarketing> = {
     brandName: "RashiFal",
     title: "RashiFal ऐप — मुफ्त हिंदी राशिफल वेब ऐप | Rashifal.net",
     metaDescription:
-      "RashiFal ऐप: 12 चंद्र राशियाँ, आज/कल/साप्ताहिक फल, कुंडली मेकर, नाम से राशि, 30+ भाषाएँ। ब्राउज़र में मुफ्त — होम स्क्रीन पर जोड़ें।",
-    h1: "RashiFal — आपका मुफ्त ज्योतिष टूल",
-    tagline: "राशिफल, कुंडली और राशि कैलकुलेटर एक ही जगह — इंस्टॉल जैसा अनुभव, Play Store की जरूरत नहीं।",
-    badge: "वेब ऐप · मुफ्त",
+      "RashiFal: 12 राशियाँ, कुंडली, 30+ भाषाएँ वेब पर। Android के लिए Aaj Ka Rashifal: Kundli AI — Google Play पर मुफ्त डाउनलोड।",
+    h1: "RashiFal — वेब + Android",
+    tagline:
+      "यह साइट तेज़ वेब टूल है; पूरा अनुभव — AI ज्योतिषी, कुंडली मिलान, पंचांग — Google Play ऐप में।",
+    badge: "वेब · + Play Store ऐप",
+    playStorePrimary: false,
     primaryCta: "अभी खोलें",
     primaryPath: "/",
     secondaryCta: "कुंडली बनाएँ",
@@ -67,72 +71,74 @@ const HI: Record<AppSlug, AppMarketing> = {
     ],
     faq: [
       {
-        q: "क्या यह Play Store ऐप है?",
-        a: "नहीं — यह प्रोग्रेसिव वेब ऐप है। rashifal.net खोलें और होम स्क्रीन पर सेव करें; अपडेट स्वचालित।",
+        q: "Android ऐप कहाँ मिलेगा?",
+        a: "Google Play पर Aaj Ka Rashifal: Kundli AI (com.gjam.aajkarashifal) — कुंडली, AI चैट, पंचांग और रिमाइंडर। यह वेब साइट बिना इंस्टॉल के 30+ भाषाओं में चलती है।",
       },
       {
         q: "क्या डेटा निजी है?",
         a: "कुंडली ब्राउज़र में गणना होती है; खाता आवश्यक नहीं। विज्ञापन और Analytics के लिए Privacy पेज देखें।",
       },
     ],
-    installTitle: "फोन पर इंस्टॉल कैसे करें",
+    installTitle: "वेब या Android",
     installSteps: [
-      "Android: Chrome → ⋮ → Add to Home screen",
+      "Android: Google Play से Aaj Ka Rashifal: Kundli AI इंस्टॉल करें",
+      "बिना ऐप: Chrome में rashifal.net → Add to Home screen",
       "iPhone: Safari → Share → Add to Home Screen",
-      "डेस्कटॉप: Chrome → Install Rashifal.net (आइकन जब उपलब्ध हो)",
     ],
   },
   "aaj-ka-rashifal": {
     slug: "aaj-ka-rashifal",
     brandName: "Aaj Ka Rashifal",
-    title: "Aaj Ka Rashifal ऐप — आज का राशिफल हिंदी | Rashifal.net",
+    title: "Aaj Ka Rashifal: Kundli AI — Google Play | Rashifal.net",
     metaDescription:
-      "Aaj Ka Rashifal: हर सुबह 12 राशियों का दैनिक फल, पंचांग पट्टी, भाग्यांक और उपाय। मुफ्त वेब ऐप — आज ही होम स्क्रीन पर पिन करें।",
-    h1: "Aaj Ka Rashifal — रोज़ सुबह का राशिफल",
-    tagline: "एक टैप में आज का पूरा हब: सभी राशियाँ, पंचांग संकेत और तेज़ प्रीव्यू।",
-    badge: "दैनिक · हिंदी + भाषाएँ",
-    primaryCta: "आज का राशिफल खोलें",
+      "आज का राशिफल Android ऐप — 12 राशियाँ, मुफ्त कुंडली, 36 गुण मिलान, पंचांग, AI ज्योतिषी। Google Play: com.gjam.aajkarashifal। वेब हब भी मुफ्त।",
+    h1: "Aaj Ka Rashifal: Kundli AI",
+    tagline:
+      "GJAM TECHNOLOGIES का आधिकारिक ऐप — दैनिक राशिफल, जन्म कुंडली, कुंडली मिलान, पंचांग और 24×7 AI ज्योतिषी (हिंदी/अंग्रेज़ी)।",
+    badge: "Google Play · हिंदी + English",
+    playStorePrimary: true,
+    primaryCta: "वेब पर आज का फल",
     primaryPath: "/rashifal/aaj-ka-rashifal",
-    secondaryCta: "कल का फल",
-    secondaryPath: "/rashifal/kal-ka-rashifal",
+    secondaryCta: "मुफ्त कुंडली (वेब)",
+    secondaryPath: "/kundli",
     features: [
       {
-        title: "आज का हब",
-        desc: "12 राशियों की एक सूची — किसी भी चंद्र राशि पर तुरंत दैनिक पेज।",
+        title: "दैनिक राशिफल",
+        desc: "आज, कल, साप्ताहिक, मासिक — 12 राशियाँ, गोचर आधारित, स्टार रेटिंग, शुभ रंग/संख्या, उपाय; WhatsApp शेयर।",
       },
       {
-        title: "पंचांग पट्टी",
-        desc: "आज की तिथि, वार और नक्षत्र का सूचक विवरण।",
+        title: "मुफ्त जन्म कुंडली",
+        desc: "उत्तर भारतीय लग्न व चंद्र चार्ट, नक्षत्र-पाद, विम्शोत्तरी दशा, मंगलिक / काल सर्प / साढ़े साती — 170+ भारतीय शहर।",
       },
       {
-        title: "स्कोर और उपाय",
-        desc: "स्वास्थ्य, धन, करियर, प्रेम — प्रतिशत बार और दैनिक उपाय।",
+        title: "कुंडली मिलान (36 गुण)",
+        desc: "अष्टकूट गुण मिलान, मंगलिक जाँच, स्पष्ट निर्णय।",
       },
       {
-        title: "कथा और dated पेज",
-        desc: "हर राशि की पौराणिक कथा और तारीख वाला dinank राशिफल।",
+        title: "AI ज्योतिषी + पंचांग",
+        desc: "आपकी कुंडली पर आधारित चैट; तिथि, नक्षत्र, राहु काल, मुहूर्त, चौघड़िया। न्यूमरोलॉजी, टैरो और और टूल।",
       },
     ],
     steps: [
-      { title: "ऐप खोलें", desc: "aaj-ka-rashifal हब को बुकमार्क या होम स्क्रीन पर रखें।" },
-      { title: "अपनी राशि टैप करें", desc: "नाम अक्षर पता नहीं? नाम से राशि टूल से पहचानें।" },
-      { title: "रोज़ वापस आएँ", desc: "प्रतिदिन नया गोचर-आधारित फल — क्रॉन से कंटेंट रिफ्रेश।" },
+      { title: "Play Store से इंस्टॉल", desc: "Android पर Aaj Ka Rashifal: Kundli AI खोजें या लिंक टैप करें।" },
+      { title: "सुबह राशिफल", desc: "रिमाइंडर चालू करें — आज का फल एक नज़र में।" },
+      { title: "वेब पर भी", desc: "बिना डाउनलोड rashifal.net/aaj-ka-rashifal और 30+ भाषाएँ।" },
     ],
     faq: [
       {
-        q: "आज और कल में अंतर?",
-        a: "अलग हब पेज और अलग seed — कल के लिए कल का राशिफल हब उपयोग करें।",
+        q: "Play Store लिंक क्या है?",
+        a: "https://play.google.com/store/apps/details?id=com.gjam.aajkarashifal — पैकेज com.gjam.aajkarashifal, डेवलपर GJAM TECHNOLOGIES।",
       },
       {
-        q: "सटीक चंद्र राशि कैसे?",
-        a: "जन्म समय के साथ कुंडली बनाएँ; नाम/तिथि केवल अनुमान के लिए।",
+        q: "वेब और ऐप में क्या अंतर?",
+        a: "ऐप में AI ज्योतिषी, पूर्ण पंचांग, मिलान, प्रीमियम रिपोर्ट और रिमाइंडर। वेब पर तेज़ राशिफल, कुंडली मेकर और बहु-भाषा SEO पेज।",
       },
     ],
-    installTitle: "रोज़ याद दिलाने का आसान तरीका",
+    installTitle: "डाउनलोड और समर्थन",
     installSteps: [
-      "होम स्क्रीन शॉर्टकट: सीधा आज का हब खुलता है",
-      "बुकमार्क फोल्डर: Rashifal → Aaj Ka",
-      "सूचना: ब्राउज़र में अभी पुश नहीं — सुबह एक टैप पर खोलें",
+      "Google Play: Aaj Ka Rashifal: Kundli AI",
+      "समर्थन: japangor@gmail.com · gjam.in",
+      "ज्योतिष मार्गदर्शन हेतु; चिकित्सा/कानूनी/वित्त के लिए विशेषज्ञ से सलाह लें।",
     ],
   },
 };
@@ -143,10 +149,12 @@ const EN: Record<AppSlug, AppMarketing> = {
     brandName: "RashiFal",
     title: "RashiFal App — Free Hindi Horoscope Web App | Rashifal.net",
     metaDescription:
-      "RashiFal app: 12 moon signs, today/tomorrow/weekly readings, kundli maker, name-to-sign, 30+ languages. Free in your browser — add to home screen.",
-    h1: "RashiFal — your free astrology toolkit",
-    tagline: "Horoscope, kundli, and sign finder in one place — app-like experience, no Play Store required.",
-    badge: "Web app · Free",
+      "RashiFal on the web: 12 signs, kundli, 30+ languages. Full Android experience: Aaj Ka Rashifal: Kundli AI on Google Play (com.gjam.aajkarashifal).",
+    h1: "RashiFal — web + Android",
+    tagline:
+      "Fast web toolkit here; AI astrologer, matchmaking, and panchang live in the official Play Store app.",
+    badge: "Web · + Play Store",
+    playStorePrimary: false,
     primaryCta: "Open now",
     primaryPath: "/",
     secondaryCta: "Build kundli",
@@ -176,54 +184,71 @@ const EN: Record<AppSlug, AppMarketing> = {
     ],
     faq: [
       {
-        q: "Is this on the Play Store?",
-        a: "No — it’s a progressive web app. Open rashifal.net and save to home screen; updates ship automatically.",
+        q: "Where is the Android app?",
+        a: "On Google Play: Aaj Ka Rashifal: Kundli AI (com.gjam.aajkarashifal) — kundli, AI chat, panchang, reminders. This website runs in 30+ languages without install.",
       },
       {
         q: "Is my data private?",
         a: "Kundli runs in the browser; no account required. See Privacy for ads and analytics.",
       },
     ],
-    installTitle: "Install on your phone",
+    installTitle: "Web or Android",
     installSteps: [
-      "Android: Chrome → ⋮ → Add to Home screen",
+      "Android: install Aaj Ka Rashifal: Kundli AI from Google Play",
+      "No install: rashifal.net in Chrome → Add to Home screen",
       "iPhone: Safari → Share → Add to Home Screen",
-      "Desktop: Chrome → Install Rashifal.net when offered",
     ],
   },
   "aaj-ka-rashifal": {
     slug: "aaj-ka-rashifal",
     brandName: "Aaj Ka Rashifal",
-    title: "Aaj Ka Rashifal App — Today’s Horoscope in Hindi | Rashifal.net",
+    title: "Aaj Ka Rashifal: Kundli AI — Google Play | Rashifal.net",
     metaDescription:
-      "Aaj Ka Rashifal: daily horoscope for all 12 signs, panchang bar, lucky numbers and upay. Free web app — pin to home screen for every morning.",
-    h1: "Aaj Ka Rashifal — your daily morning read",
-    tagline: "One tap to today’s hub: every sign, panchang hints, and fast previews.",
-    badge: "Daily · Hindi + languages",
-    primaryCta: "Open today’s horoscope",
+      "Daily horoscope Android app — 12 signs, free kundli, 36 guna match, panchang, AI astrologer. Google Play com.gjam.aajkarashifal. Free web hub too.",
+    h1: "Aaj Ka Rashifal: Kundli AI",
+    tagline:
+      "Official GJAM TECHNOLOGIES app — daily rashifal, birth kundli, matchmaking, panchang, and 24×7 AI astrologer (Hindi & English).",
+    badge: "Google Play · Hindi + English",
+    playStorePrimary: true,
+    primaryCta: "Today on web",
     primaryPath: "/rashifal/aaj-ka-rashifal",
-    secondaryCta: "Tomorrow",
-    secondaryPath: "/rashifal/kal-ka-rashifal",
+    secondaryCta: "Free kundli (web)",
+    secondaryPath: "/kundli",
     features: [
-      { title: "Today’s hub", desc: "Grid of all 12 moon signs — jump straight to each daily page." },
-      { title: "Panchang bar", desc: "Weekday, date, tithi and nakshatra indicators." },
-      { title: "Scores & upay", desc: "Health, wealth, career, love — bars and daily remedies." },
-      { title: "Stories & dated pages", desc: "Mythic kahani and calendar dinank URLs per sign." },
+      {
+        title: "Daily horoscope",
+        desc: "Today, tomorrow, weekly, monthly — 12 signs, transit-based, star ratings, lucky colour/number, upay; WhatsApp share.",
+      },
+      {
+        title: "Free janam kundli",
+        desc: "North Indian lagna & Chandra chart, nakshatra-pada, Vimshottari dasha, Manglik / Kaal Sarp / Sade Sati — 170+ Indian cities.",
+      },
+      { title: "Kundli Milan (36 guna)", desc: "Full Ashtakoot matching, Manglik check, clear verdict." },
+      {
+        title: "AI astrologer + panchang",
+        desc: "Chat using your chart; tithi, nakshatra, Rahu Kaal, muhurat, choghadiya. Numerology, tarot, and more.",
+      },
     ],
     steps: [
-      { title: "Open the app", desc: "Bookmark or home-screen the aaj-ka-rashifal hub." },
-      { title: "Tap your sign", desc: "Unsure? Use the name-letter calculator first." },
-      { title: "Return daily", desc: "Transit-style readings refresh on the server schedule." },
+      { title: "Install from Play", desc: "Search Aaj Ka Rashifal: Kundli AI on Android or use the button below." },
+      { title: "Morning rashifal", desc: "Turn on reminders — today’s forecast at a glance." },
+      { title: "Web too", desc: "rashifal.net hub without download; 30+ languages on the site." },
     ],
     faq: [
-      { q: "Today vs tomorrow?", a: "Separate hubs with different seeds — use kal-ka-rashifal for tomorrow." },
-      { q: "Exact moon sign?", a: "Build a kundli with birth time; name/DOB are hints only." },
+      {
+        q: "What is the Play Store link?",
+        a: "https://play.google.com/store/apps/details?id=com.gjam.aajkarashifal — package com.gjam.aajkarashifal by GJAM TECHNOLOGIES.",
+      },
+      {
+        q: "Web vs app?",
+        a: "The app adds AI astrologer, full panchang, matching, premium reports, and reminders. The web offers fast rashifal, kundli maker, and multilingual SEO pages.",
+      },
     ],
-    installTitle: "Make it a morning habit",
+    installTitle: "Download & support",
     installSteps: [
-      "Home screen shortcut opens today’s hub directly",
-      "Bookmark folder: Rashifal → Aaj Ka",
-      "Push notifications are not enabled yet — one tap each morning",
+      "Google Play: Aaj Ka Rashifal: Kundli AI",
+      "Support: japangor@gmail.com · gjam.in",
+      "For guidance only; consult professionals for medical, legal, or financial decisions.",
     ],
   },
 };
@@ -231,18 +256,20 @@ const EN: Record<AppSlug, AppMarketing> = {
 const INDEX_HI: AppsIndexCopy = {
   title: "RashiFal और Aaj Ka Rashifal ऐप | Rashifal.net",
   metaDescription:
-    "मुफ्त राशिफल वेब ऐप — RashiFal (पूर्ण टूल) और Aaj Ka Rashifal (दैनिक हब). होम स्क्रीन पर इंस्टॉल करें।",
+    "Aaj Ka Rashifal: Kundli AI Google Play पर; rashifal.net पर मुफ्त वेब — RashiFal और आज का हब।",
   h1: "हमारे ऐप",
-  intro: "दोनों एक ही Rashifal.net पर चलते हैं — कोई अलग APK नहीं। जो आपको चाहिए उसका शॉर्टकट होम स्क्रीन पर लगाएँ।",
+  intro:
+    "Android: Google Play पर Aaj Ka Rashifal: Kundli AI। iPhone/डेस्कटॉप: rashifal.net वेब ऐप — होम स्क्रीन पर जोड़ें।",
   cardCta: "ऐप पेज देखें",
 };
 
 const INDEX_EN: AppsIndexCopy = {
   title: "RashiFal & Aaj Ka Rashifal Apps | Rashifal.net",
   metaDescription:
-    "Free horoscope web apps — RashiFal (full toolkit) and Aaj Ka Rashifal (daily hub). Add to home screen.",
+    "Aaj Ka Rashifal: Kundli AI on Google Play; free web at rashifal.net — RashiFal toolkit and daily hub.",
   h1: "Our apps",
-  intro: "Both run on Rashifal.net — no separate APK. Pin the shortcut you use most.",
+  intro:
+    "Android: Aaj Ka Rashifal: Kundli AI on Google Play. iPhone/desktop: rashifal.net web app — add to home screen.",
   cardCta: "View app page",
 };
 

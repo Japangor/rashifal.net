@@ -7,6 +7,8 @@ import {
   isAppSlug,
   type AppSlug,
 } from "../data/appMarketing";
+import { PLAY_AAJ_KA_RASHIFAL, PLAY_APP_TITLE, PLAY_PACKAGE_AAJ_KA_RASHIFAL } from "../config/playStore";
+import { GooglePlayButton } from "../components/GooglePlayButton";
 import { useI18n } from "../i18n/context";
 
 export function AppsIndexPage() {
@@ -29,6 +31,8 @@ export function AppsIndexPage() {
           operatingSystem: "Web",
           offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
           url: `https://rashifal.net${path(`/apps/${slug}`)}`,
+          installUrl: PLAY_AAJ_KA_RASHIFAL,
+          downloadUrl: PLAY_AAJ_KA_RASHIFAL,
         },
       };
     }),
@@ -48,6 +52,11 @@ export function AppsIndexPage() {
           <p className="text-xs uppercase tracking-widest text-jyoti">Rashifal.net</p>
           <h1 className="text-2xl md:text-3xl font-bold text-white">{copy.h1}</h1>
           <p className="text-stone-400 text-sm max-w-lg mx-auto">{copy.intro}</p>
+          <div className="pt-4 flex justify-center">
+            <GooglePlayButton
+              label={locale === "hi" ? "Google Play — इंस्टॉल" : "Get it on Google Play"}
+            />
+          </div>
         </header>
 
         <ul className="grid md:grid-cols-2 gap-4">
@@ -105,14 +114,18 @@ export function AppLandingPage() {
   const JSON_LD = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: app.brandName,
+    name: slug === "aaj-ka-rashifal" ? PLAY_APP_TITLE : app.brandName,
     description: app.metaDescription,
     applicationCategory: "LifestyleApplication",
-    operatingSystem: "Web, Android, iOS",
-    browserRequirements: "Requires JavaScript",
+    operatingSystem: "Android",
+    installUrl: PLAY_AAJ_KA_RASHIFAL,
+    downloadUrl: PLAY_AAJ_KA_RASHIFAL,
+    softwareVersion: "Play Store",
+    identifier: PLAY_PACKAGE_AAJ_KA_RASHIFAL,
     offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-    url: `https://rashifal.net${path(app.primaryPath)}`,
-    publisher: { "@type": "Organization", name: "Rashifal.net" },
+    url: PLAY_AAJ_KA_RASHIFAL,
+    sameAs: [PLAY_AAJ_KA_RASHIFAL, `https://rashifal.net${path(app.primaryPath)}`],
+    publisher: { "@type": "Organization", name: "GJAM TECHNOLOGIES" },
   };
 
   return (
@@ -121,6 +134,7 @@ export function AppLandingPage() {
         <title>{app.title}</title>
         <meta name="description" content={app.metaDescription} />
         <link rel="canonical" href={`${canonicalBase}/apps/${slug}`} />
+        <link rel="alternate" href={`android-app://${PLAY_PACKAGE_AAJ_KA_RASHIFAL}/https/rashifal.net/`} />
         <script type="application/ld+json">{JSON.stringify(JSON_LD)}</script>
       </Helmet>
 
@@ -133,10 +147,17 @@ export function AppLandingPage() {
           <p className="text-xs uppercase tracking-widest text-saffron">{app.badge}</p>
           <h1 className="text-2xl md:text-4xl font-bold text-white mt-2">{app.h1}</h1>
           <p className="text-stone-300 mt-3 max-w-2xl leading-relaxed">{app.tagline}</p>
-          <div className="flex flex-wrap gap-3 mt-6">
+          <div className="flex flex-wrap items-center gap-3 mt-6">
+            <GooglePlayButton
+              label={locale === "hi" ? "Google Play पर डाउनलोड" : "Download on Google Play"}
+            />
             <Link
               to={path(app.primaryPath)}
-              className="px-5 py-2.5 rounded-full bg-saffron text-cosmos font-semibold shadow-lg shadow-saffron/20"
+              className={`px-5 py-2.5 rounded-full font-semibold shadow-lg ${
+                app.playStorePrimary
+                  ? "border border-cosmos-line text-stone-100 hover:border-saffron/40"
+                  : "bg-saffron text-cosmos shadow-saffron/20"
+              }`}
             >
               {app.primaryCta}
             </Link>
