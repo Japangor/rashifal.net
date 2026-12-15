@@ -4,6 +4,7 @@ import { HomeHero } from "../components/HomeHero";
 import { PanchangBar } from "../components/PanchangBar";
 import { SignExplorer } from "../components/SignExplorer";
 import { ToolStrip } from "../components/ToolStrip";
+import { AppsPromo } from "../components/AppsPromo";
 import { SeoFaq } from "../components/SeoFaq";
 import { AdsterraSlot } from "../components/ads/AdsterraSlot";
 import { useI18n } from "../i18n/context";
@@ -48,6 +49,7 @@ export function HomePage() {
         <HomeHero />
         <PanchangBar />
         <ToolStrip />
+        <AppsPromo />
 
         <div className="space-y-4">
           <h2 className="text-lg font-semibold text-center text-white">{h.pickSign}</h2>

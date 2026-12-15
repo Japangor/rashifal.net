@@ -1,0 +1,42 @@
+{
+  "name": "Rashifal.net — आज का राशिफल",
+  "short_name": "Rashifal",
+  "description": "मुफ्त हिंदी राशिफल, कुंडली और Aaj Ka Rashifal — 12 चंद्र राशियाँ।",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#140a28",
+  "background_color": "#140a28",
+  "lang": "hi",
+  "categories": ["lifestyle", "education"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Aaj Ka Rashifal",
+      "short_name": "आज",
+      "url": "/rashifal/aaj-ka-rashifal",
+      "description": "आज का राशिफल — सभी 12 राशियाँ"
+    },
+    {
+      "name": "Kundli",
+      "short_name": "Kundli",
+      "url": "/kundli",
+      "description": "मुफ्त कुंडली मेकर"
+    },
+    {
+      "name": "RashiFal App",
+      "short_name": "Apps",
+      "url": "/apps",
+      "description": "RashiFal और Aaj Ka Rashifal ऐप पेज"
+    }
+  ]
+}

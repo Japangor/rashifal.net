@@ -16,6 +16,7 @@ export type AppMessages = {
     findRashi: string;
     kundli: string;
     guides: string;
+    apps?: string;
   };
   footer: string;
   home: {

@@ -18,6 +18,7 @@ export function Layout() {
     { to: path("/kundli"), label: messages.nav.kundli || "Kundli" },
     { to: path("/rashi-kaise-jane"), label: messages.nav.findRashi },
     { to: path("/guide"), label: messages.nav.guides },
+    { to: path("/apps"), label: messages.nav.apps ?? "Apps" },
   ];
 
   return (
@@ -80,6 +81,10 @@ export function Layout() {
       <footer className="border-t border-cosmos-line/60 mt-8 py-8 text-center text-xs text-stone-400 px-4">
         <p>{messages.footer}</p>
         <p className="mt-2">
+          <Link to={path("/apps")} className="text-stone-500 hover:text-stone-300">
+            {messages.nav.apps ?? "Apps"}
+          </Link>
+          {" · "}
           <Link to={path("/privacy")} className="text-stone-500 hover:text-stone-300">
             Privacy
           </Link>

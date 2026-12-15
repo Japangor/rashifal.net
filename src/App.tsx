@@ -11,6 +11,7 @@ import { PrivacyPage } from "./pages/PrivacyPage";
 import { KundliPage } from "./pages/KundliPage";
 import { SignKahaniPage } from "./pages/SignKahaniPage";
 import { SignDinankPage } from "./pages/SignDinankPage";
+import { AppLandingPage, AppsIndexPage } from "./pages/AppsPage";
 
 function localizedRoutes() {
   return (
@@ -31,6 +32,8 @@ function localizedRoutes() {
       <Route path="guide" element={<GuideIndexPage />} />
       <Route path="guide/:slug" element={<GuideArticlePage />} />
       <Route path="privacy" element={<PrivacyPage />} />
+      <Route path="apps" element={<AppsIndexPage />} />
+      <Route path="apps/:slug" element={<AppLandingPage />} />
     </>
   );
 }
