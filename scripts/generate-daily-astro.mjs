@@ -6,6 +6,7 @@ import { mkdirSync, writeFileSync, existsSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { MYTHOLOGY, TOP_LOCALES } from "./mythology-data.mjs";
+import { computeRashifalDaily } from "../lib/astro-core.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const outRoot =
@@ -55,6 +56,7 @@ for (const date of dates) {
       const pool = MYTHOLOGY[signId]?.[lang] || MYTHOLOGY[signId]?.en || MYTHOLOGY.mesh.en;
       const pick = pool[hash(`${date}|${signId}|${locale}`) % pool.length];
       const signLabel = lang === "hi" ? SIGN_HI[signId] : SIGN_EN[signId];
+      const astro = computeRashifalDaily(date, signId);
       const payload = {
         date,
         signId,
@@ -63,12 +65,24 @@ for (const date of dates) {
         kahaniBody: pick.body,
         predictionLead:
           lang === "hi"
-            ? `${date} — ${signLabel} राशि का दैनिक फल और पौराणिक प्रेरणा। गोचर सूचक पाठ; व्यक्तिगत कुंडली से अधिक सटीक।`
-            : `${date} — Daily ${signLabel} horoscope with mythic context. Transit-style guidance; a full kundli is more precise.`,
+            ? `${date} — ${astro.transitNoteHi} ${pick.title} से प्रेरणा। गोचर astronomy-engine (Lahiri) से; व्यक्तिगत कुंडली सबसे सटीक।`
+            : `${date} — ${astro.transitNoteEn} Myth: ${pick.title}. Transits via astronomy-engine (Lahiri); full kundli is most precise.`,
         metaTitle:
           lang === "hi"
             ? `${signLabel} राशिफल ${date} | कथा और भविष्यफल | Rashifal.net`
             : `${signLabel} horoscope ${date} | Story & forecast | Rashifal.net`,
+        astro: {
+          moonHouse: astro.moonHouse,
+          planetHouses: astro.planetHouses,
+          panchang: {
+            tithiHi: astro.panchang.tithiHi,
+            tithiEn: astro.panchang.tithiEn,
+            nakshatraHi: astro.panchang.nakshatraHi,
+            nakshatraEn: astro.panchang.nakshatraEn,
+            yogaEn: astro.panchang.yogaEn,
+            karanaEn: astro.panchang.karanaEn,
+          },
+        },
       };
       const dir = join(outRoot, date, locale);
       mkdirSync(dir, { recursive: true });

@@ -14,6 +14,8 @@ COPY package.json package-lock.json* ./
 RUN npm ci --omit=dev 2>/dev/null || npm install --omit=dev
 COPY --from=build /app/dist ./dist
 COPY server.mjs ./
+COPY server ./server
+COPY lib ./lib
 COPY scripts ./scripts
 EXPOSE 80
 CMD ["node", "server.mjs"]

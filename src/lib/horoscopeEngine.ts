@@ -1,7 +1,8 @@
 import type { HoroscopePack } from "../i18n/types";
 import type { AppMessages } from "../i18n/types";
 import type { HoroscopePeriod, SignId } from "./signs";
-import { signById } from "./signs";
+import { SIGNS, signById } from "./signs";
+import { housesForSign, istReferenceTime, siderealPlanetSigns } from "./astro/transits";
 
 export type CategoryScores = {
   health: number;
@@ -79,17 +80,35 @@ export function generateReading(
   const b2 = pick(pack.bodyBits, h, 2);
   const b3 = pick(pack.bodyBits, h, 3);
 
-  const summary = `${signName}${pack.summarySuffix} ${opener}${loveTwist}`.trim();
+  const iso = d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+  const houses = housesForSign(signId, istReferenceTime(iso));
+  const moonH = houses.Moon ?? 7;
+  const moonGood = new Set([1, 3, 6, 7, 10, 11]);
+  const moonBad = new Set([4, 8, 12]);
+  const tone = (house: number, seed: number) => {
+    let s = moonGood.has(house) ? 4 : moonBad.has(house) ? 2 : 3;
+    s += (seed % 3) - 1;
+    return Math.max(1, Math.min(5, s));
+  };
+
+  const moonSignIdx = siderealPlanetSigns(istReferenceTime(iso)).Moon;
+  const moonSignEn = SIGNS[moonSignIdx]?.en ?? "Moon";
+  const transitLead =
+    period === "daily" || period === "tomorrow"
+      ? `Moon in ${moonSignEn}, your ${moonH}th house. `
+      : "";
+
+  const summary = `${signName}${pack.summarySuffix} ${transitLead}${opener}${loveTwist}`.trim();
   const body = [b1, b2, b3].join(" ");
   const periodLabel = pack.period[period];
 
   const scores: CategoryScores = {
-    health: 55 + (h % 45),
-    wealth: 50 + ((h >> 3) % 48),
-    family: 52 + ((h >> 5) % 46),
-    love: period === "love" ? 70 + (h % 28) : 48 + ((h >> 7) % 50),
-    career: 54 + ((h >> 9) % 44),
-    marriage: 50 + ((h >> 11) % 48),
+    health: 52 + tone(moonH, h) * 9,
+    wealth: 50 + tone(houses.Jupiter ?? moonH, h >> 3) * 8,
+    family: 51 + tone(moonH, h >> 5) * 8,
+    love: period === "love" ? 68 + tone(houses.Venus ?? moonH, h) * 6 : 48 + tone(houses.Venus ?? moonH, h >> 7) * 9,
+    career: 53 + tone(houses.Saturn ?? moonH, h >> 9) * 8,
+    marriage: 50 + tone(houses.Venus ?? moonH, h >> 11) * 8,
   };
 
   return {

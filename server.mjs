@@ -8,6 +8,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { execFile } from "child_process";
 import { promisify } from "util";
+import { handleApi } from "./server/api-handlers.mjs";
 
 const execFileAsync = promisify(execFile);
 
@@ -145,10 +146,20 @@ const server = http.createServer(async (req, res) => {
   const host = req.headers.host || "localhost";
   const url = new URL(req.url || "/", `http://${host}`);
 
+  if (handleApi(req, res, url)) return;
+
   if (url.pathname === "/api/health" && req.method === "GET") {
-    return send(res, 200, JSON.stringify({ ok: true, static: STATIC }), {
-      "Content-Type": "application/json",
-    });
+    return send(
+      res,
+      200,
+      JSON.stringify({
+        ok: true,
+        static: STATIC,
+        api: ["/api/v1/panchang", "/api/v1/transits", "/api/v1/rashifal/daily", "/api/openapi.json"],
+        ephemeris: "astronomy-engine+lahiri",
+      }),
+      { "Content-Type": "application/json" }
+    );
   }
 
   if (url.pathname === "/api/cron/status" && req.method === "GET") {
