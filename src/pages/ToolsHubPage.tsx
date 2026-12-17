@@ -43,6 +43,13 @@ export function ToolsHubPage() {
       accent: "from-orange-500/35 to-amber-600/15",
     },
     {
+      to: path("/match"),
+      icon: "💞",
+      title: hi ? "कुंडली मिलान" : "Match checker",
+      desc: hi ? "36 गुण अष्टकूट + AI विवरण।" : "36-guna Ashtakoot + AI narrative.",
+      accent: "from-pink-500/30 to-fuchsia-600/15",
+    },
+    {
       to: path("/rashi-kaise-jane"),
       icon: "अ",
       title: messages.nav.findRashi,

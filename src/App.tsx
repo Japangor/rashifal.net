@@ -15,6 +15,7 @@ import { AppLandingPage, AppsIndexPage } from "./pages/AppsPage";
 import { AstroChatPage } from "./pages/AstroChatPage";
 import { PanchangNowPage } from "./pages/PanchangNowPage";
 import { ToolsHubPage } from "./pages/ToolsHubPage";
+import { MatchPage } from "./pages/MatchPage";
 
 function localizedRoutes() {
   return (
@@ -27,6 +28,7 @@ function localizedRoutes() {
       <Route path="tools" element={<ToolsHubPage />} />
       <Route path="ai-jyotish" element={<AstroChatPage />} />
       <Route path="panchang" element={<PanchangNowPage />} />
+      <Route path="match" element={<MatchPage />} />
       <Route path="rashifal/:signId/kahani" element={<SignKahaniPage />} />
       <Route path="rashifal/:signId/dinank/:date" element={<SignDinankPage />} />
       <Route path="rashifal/:signId/kal" element={<SignPage periodSuffix="kal" />} />
