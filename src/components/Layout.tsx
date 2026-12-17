@@ -16,6 +16,8 @@ export function Layout() {
     { to: path("/rashifal/aaj-ka-rashifal"), label: messages.nav.today },
     { to: path("/rashifal/kal-ka-rashifal"), label: messages.nav.tomorrow },
     { to: path("/rashifal/saptahik"), label: messages.nav.weekly },
+    { to: path("/tools"), label: messages.nav.tools || "Tools" },
+    { to: path("/ai-jyotish"), label: messages.nav.aiJyotish || "AI" },
     { to: path("/kundli"), label: messages.nav.kundli || "Kundli" },
     { to: path("/rashi-kaise-jane"), label: messages.nav.findRashi },
     { to: path("/guide"), label: messages.nav.guides },

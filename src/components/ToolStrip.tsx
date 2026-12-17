@@ -2,9 +2,9 @@ import { Link } from "react-router-dom";
 import { useI18n } from "../i18n/context";
 
 const TOOLS = [
+  { key: "ai", icon: "🤖", accent: "from-amber-500/35 to-rose-600/20" },
   { key: "kundli", icon: "◈", accent: "from-violet-500/30 to-indigo-600/20" },
-  { key: "today", icon: "☉", accent: "from-amber-500/35 to-orange-600/20" },
-  { key: "name", icon: "अ", accent: "from-teal-500/30 to-emerald-600/20" },
+  { key: "today", icon: "☉", accent: "from-orange-500/35 to-amber-600/20" },
 ] as const;
 
 export function ToolStrip() {
@@ -12,21 +12,21 @@ export function ToolStrip() {
   const nav = messages.nav;
 
   const hrefs = {
+    ai: path("/ai-jyotish"),
     kundli: path("/kundli"),
     today: path("/rashifal/aaj-ka-rashifal"),
-    name: path("/rashi-kaise-jane"),
   };
 
   const labels = {
+    ai: nav.aiJyotish || "AI Jyotish",
     kundli: nav.kundli || "Kundli",
     today: nav.today,
-    name: nav.findRashi,
   };
 
   const hints = {
+    ai: messages.home.toolAiHint ?? "",
     kundli: messages.home.toolKundliHint ?? "",
     today: messages.home.toolTodayHint ?? "",
-    name: messages.home.toolNameHint ?? "",
   };
 
   return (

@@ -7,6 +7,9 @@
     "weekly": "साप्ताहिक",
     "findRashi": "राशि जानें",
     "kundli": "कुंडली",
+    "tools": "टूल्स",
+    "aiJyotish": "AI ज्योतिष",
+    "panchang": "पंचांग",
     "guides": "ज्योतिष गाइड",
     "apps": "ऐप"
   },
@@ -23,6 +26,7 @@
     "quickWeekly": "साप्ताहिक",
     "quickNameRashi": "नाम से राशि",
     "toolOpen": "खोलें",
+    "toolAiHint": "स्थानीय Ollama से चैट — कुंडली संदर्भ के साथ।",
     "toolKundliHint": "जन्म विवरण से लग्न कुंडली — मुफ्त, तुरंत।",
     "toolTodayHint": "आज का राशिफल — सभी १२ राशियाँ एक क्लिक में।",
     "toolNameHint": "नाम के अक्षर या तिथि से राशि खोजें।",

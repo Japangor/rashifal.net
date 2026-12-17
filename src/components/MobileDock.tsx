@@ -12,14 +12,9 @@ export function MobileDock() {
       short: localeShort(messages.nav.today),
       icon: "☉",
     },
+    { to: path("/ai-jyotish"), label: messages.nav.aiJyotish || "AI", short: "AI", icon: "🤖" },
     { to: path("/kundli"), label: messages.nav.kundli || "Kundli", short: "◈", icon: "◈" },
-    {
-      to: path("/rashifal/saptahik"),
-      label: messages.nav.weekly,
-      short: localeShort(messages.nav.weekly),
-      icon: "☽",
-    },
-    { to: path("/apps/aaj-ka-rashifal"), label: messages.nav.apps ?? "App", short: "▶", icon: "▶" },
+    { to: path("/tools"), label: messages.nav.tools || "Tools", short: "⚙", icon: "⚙" },
   ];
 
   return (

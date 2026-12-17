@@ -135,10 +135,11 @@ async function runCronRefresh() {
 }
 
 const server = http.createServer(async (req, res) => {
+  /* handleApi may await Ollama */
   const host = req.headers.host || "localhost";
   const url = new URL(req.url || "/", `http://${host}`);
 
-  if (handleApi(req, res, url)) return;
+  if (await handleApi(req, res, url)) return;
 
   if (url.pathname === "/api/health" && req.method === "GET") {
     return send(
@@ -147,7 +148,15 @@ const server = http.createServer(async (req, res) => {
       JSON.stringify({
         ok: true,
         static: STATIC,
-        api: ["/api/v1/panchang", "/api/v1/transits", "/api/v1/rashifal/daily", "/api/openapi.json"],
+        api: [
+          "/api/v1/panchang",
+          "/api/v1/transits",
+          "/api/v1/rashifal/daily",
+          "/api/v1/ai/chat",
+          "/api/v1/ai/rashifal",
+          "/api/v1/ai/health",
+          "/api/openapi.json",
+        ],
         ephemeris: "astronomy-engine+lahiri",
       }),
       { "Content-Type": "application/json" }

@@ -7,6 +7,9 @@
     "weekly": "Weekly",
     "findRashi": "Find your sign",
     "kundli": "Kundli",
+    "tools": "Tools",
+    "aiJyotish": "AI jyotish",
+    "panchang": "Panchang",
     "guides": "Guides",
     "apps": "Apps"
   },
@@ -23,6 +26,7 @@
     "quickWeekly": "Weekly",
     "quickNameRashi": "Sign by name",
     "toolOpen": "Open",
+    "toolAiHint": "Local Ollama chat with optional birth-chart context.",
     "toolKundliHint": "Free lagna chart from birth details—in your browser.",
     "toolTodayHint": "Today's horoscope for all 12 signs.",
     "toolNameHint": "Find your sign from name letters or birth date.",

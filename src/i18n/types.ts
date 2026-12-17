@@ -15,6 +15,9 @@ export type AppMessages = {
     weekly: string;
     findRashi: string;
     kundli: string;
+    tools?: string;
+    aiJyotish?: string;
+    panchang?: string;
     guides: string;
     apps?: string;
   };
@@ -33,6 +36,7 @@ export type AppMessages = {
     featuresTitle: string;
     features: { title: string; desc: string }[];
     toolOpen?: string;
+    toolAiHint?: string;
     toolKundliHint?: string;
     toolTodayHint?: string;
     toolNameHint?: string;

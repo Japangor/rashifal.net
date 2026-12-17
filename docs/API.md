@@ -10,6 +10,9 @@ Ephemeris: **astronomy-engine** (JPL-based) with **Lahiri** ayanamsa — same as
 | GET | `/api/v1/panchang` | `date` (YYYY-MM-DD), `lat`, `lon` |
 | GET | `/api/v1/transits` | `date`, `lat`, `lon` |
 | GET | `/api/v1/rashifal/daily` | `date`, `lat`, `lon`, `sign` or `rashi` (0–11) |
+| GET | `/api/v1/ai/health` | Ollama status |
+| POST | `/api/v1/ai/chat` | Jyotish chat (see [OLLAMA.md](./OLLAMA.md)) |
+| POST | `/api/v1/ai/rashifal` | LLM daily reading from transit JSON |
 | GET | `/api/openapi.json` | — |
 
 CORS: `*` (for the Android app and third-party clients).
