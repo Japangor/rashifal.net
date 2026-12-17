@@ -2,15 +2,9 @@
 
 The live app can **refresh daily rashi / kahani JSON and sitemap** on demand. Kundli and sign pages are already in the build; cron updates **dated prediction & story content** for all featured Indian languages.
 
-## 1. Set secret on the server (EasyPanel)
+## 1. Optional tuning (EasyPanel env)
 
-On service **gjam / rashifal**, add environment variable:
-
-| Name | Example |
-|------|---------|
-| `CRON_SECRET` | long random string (32+ chars) |
-
-Optional tuning:
+No API key required. Optional:
 
 | Name | Default | Meaning |
 |------|---------|---------|
@@ -27,13 +21,8 @@ Redeploy after changing env.
 **Schedule suggestion:** once per day, e.g. `30 0 * * *` (00:30 UTC ≈ 06:00 IST)
 
 ```
-https://rashifal.net/api/cron/refresh?key=YOUR_CRON_SECRET
+https://rashifal.net/api/cron/refresh
 ```
-
-Alternative header (if you prefer not to put the key in the URL):
-
-- Header: `X-Cron-Key: YOUR_CRON_SECRET`
-- URL: `https://rashifal.net/api/cron/refresh`
 
 **Timeout:** set at least **120 seconds** (generates thousands of JSON files).
 

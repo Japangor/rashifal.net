@@ -1,6 +1,5 @@
 /**
- * Production server: static SPA + protected cron refresh for cron-job.org.
- * Set CRON_SECRET in the host environment before exposing /api/cron/refresh.
+ * Production server: static SPA + open cron refresh for cron-job.org / Easypanel.
  */
 import http from "http";
 import fs from "fs";
@@ -15,8 +14,6 @@ const execFileAsync = promisify(execFile);
 const appRoot = path.dirname(fileURLToPath(import.meta.url));
 const STATIC = process.env.STATIC_ROOT || path.join(appRoot, "dist");
 const PORT = Number(process.env.PORT || 80);
-const CRON_SECRET = process.env.CRON_SECRET || "";
-
 const MIMES = {
   ".html": "text/html; charset=utf-8",
   ".js": "application/javascript; charset=utf-8",
@@ -137,11 +134,6 @@ async function runCronRefresh() {
   return lastCron;
 }
 
-function cronAuthorized(req, url) {
-  const key = url.searchParams.get("key") || req.headers["x-cron-key"];
-  return CRON_SECRET && key === CRON_SECRET;
-}
-
 const server = http.createServer(async (req, res) => {
   const host = req.headers.host || "localhost";
   const url = new URL(req.url || "/", `http://${host}`);
@@ -179,18 +171,12 @@ const server = http.createServer(async (req, res) => {
         ok: true,
         last: lastCron || persisted,
         busy: cronBusy,
-        cronConfigured: Boolean(CRON_SECRET),
       }),
       { "Content-Type": "application/json" }
     );
   }
 
   if (url.pathname === "/api/cron/refresh" && (req.method === "GET" || req.method === "POST")) {
-    if (!cronAuthorized(req, url)) {
-      return send(res, 401, JSON.stringify({ ok: false, error: "unauthorized" }), {
-        "Content-Type": "application/json",
-      });
-    }
     if (cronBusy) {
       return send(res, 429, JSON.stringify({ ok: false, error: "refresh already running" }), {
         "Content-Type": "application/json",
@@ -232,8 +218,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  if (!CRON_SECRET) {
-    console.warn("warning: CRON_SECRET is not set — /api/cron/refresh will reject all requests");
-  }
   console.log(`rashifal server on :${PORT} serving ${STATIC}`);
 });
