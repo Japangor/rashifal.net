@@ -22,7 +22,7 @@ curl -s 'https://rashifal.net/api/v1/rashifal/daily?sign=singh&date=2026-12-17&l
 
 ## Easypanel
 
-The Docker image runs `node server.mjs` on port 80. After deploy, cron can hit `/api/cron/refresh?key=$CRON_SECRET` to regenerate `/astro/daily/*` JSON with embedded real transit metadata.
+The Docker image runs `node server.mjs` on port 80. Schedule `GET /api/cron/refresh` (no secret) to regenerate `/astro/daily/*` JSON with embedded real transit metadata.
 
 ## Flutter app
 
