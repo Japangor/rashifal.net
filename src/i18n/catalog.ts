@@ -1,3 +1,4 @@
+import indexable from "./indexable.json";
 /** BCP-47-ish codes used in URLs (hi stays at site root without prefix). */
 export type LocaleCode =
   | "en"
@@ -80,6 +81,31 @@ export const LOCALES: LocaleMeta[] = [
 ];
 
 export const LOCALE_CODES = new Set(LOCALES.map((l) => l.code));
+
+/** Locales with genuine copy (menus + readings). Others are noindex until translated. */
+export const INDEXABLE_LOCALES: LocaleCode[] = (indexable.locales as string[]).filter((c): c is LocaleCode =>
+  LOCALE_CODES.has(c as LocaleCode)
+);
+export function isIndexableLocale(code: LocaleCode): boolean {
+  return INDEXABLE_LOCALES.includes(code);
+}
+
+const HI_EN_ONLY = (indexable.hiEnOnly as string[]).map((r) => new RegExp(r));
+const HINDI_UI = new Set<string>(["hi", "bho", "raj", "awa", "mag", "hne", "gbm", "sa"]);
+/** Hindi-family locales read Hindi text where a page has only Hindi/English copy; all others get English. */
+export function usesHindiUi(code: string): boolean {
+  return HINDI_UI.has(code);
+}
+
+/** Pages whose copy exists only in Hindi and English (tools, guides, dated stories). */
+export function isHiEnOnlyPath(barePath: string): boolean {
+  return HI_EN_ONLY.some((re) => re.test(barePath));
+}
+
+/** Locales that have a genuine, indexable version of this (locale-less) path. */
+export function indexableLocalesFor(barePath: string): LocaleCode[] {
+  return isHiEnOnlyPath(barePath) ? INDEXABLE_LOCALES.filter((c) => c === "hi" || c === "en") : INDEXABLE_LOCALES;
+}
 
 export const DEFAULT_LOCALE: LocaleCode = "hi";
 

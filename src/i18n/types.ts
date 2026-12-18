@@ -109,4 +109,8 @@ export type HoroscopePack = {
   period: Record<HoroscopePeriod, string>;
   loveTwist: string;
   summarySuffix: string;
+  /** Daily transit line, e.g. "Moon in {moon}, your {house}th house." ({moon} = localized rashi name). */
+  transitLead?: string;
+  /** Optional ordinal words for houses 1–12, used for {ord} in transitLead. */
+  ordinals?: string[];
 };

@@ -2,6 +2,7 @@ import type { KundliResult } from "../lib/kundli/chart";
 import { GRAHA_LABEL, type GrahaId } from "../lib/kundli/chart";
 import { SIGNS } from "../lib/signs";
 import { useI18n } from "../i18n/context";
+import { usesHindiUi } from "../i18n/catalog";
 
 const GRAHA_ORDER: GrahaId[] = ["lagna", "surya", "chandra", "mangal", "budh", "guru", "shukra", "shani", "rahu", "ketu"];
 
@@ -9,7 +10,7 @@ type Props = { chart: KundliResult };
 
 export function KundliChart({ chart }: Props) {
   const { messages, locale } = useI18n();
-  const useEn = locale === "en" || locale === "lus" || locale === "kha";
+  const useEn = !usesHindiUi(locale);
 
   const byHouse = new Map<number, { graha: GrahaId; abbr: string }[]>();
   for (let h = 0; h < 12; h++) byHouse.set(h, []);

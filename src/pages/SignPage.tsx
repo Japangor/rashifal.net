@@ -6,6 +6,7 @@ import type { HoroscopePeriod } from "../lib/signs";
 import { signById } from "../lib/signs";
 import { useI18n } from "../i18n/context";
 import { AdsterraSlot } from "../components/ads/AdsterraSlot";
+import { usesHindiUi } from "../i18n/catalog";
 
 type RoutePeriod = "" | "kal" | "saptahik" | "prem" | "masik";
 
@@ -55,10 +56,10 @@ export function SignPage({ periodSuffix }: { periodSuffix: RoutePeriod }) {
       <HoroscopeCard sign={sign} reading={reading} slug={sign.id} />
       <p className="text-sm mt-4 flex flex-wrap gap-3">
         <Link className="text-saffron" to={path(`/rashifal/${sign.id}/kahani`)}>
-          {locale === "en" ? "Today's mythic story" : "आज की पौराणिक कथा"}
+          {usesHindiUi(locale) ? "आज की पौराणिक कथा" : "Today's mythic story"}
         </Link>
         <Link className="text-saffron" to={path("/kundli")}>
-          {locale === "en" ? "Free kundli" : "मुफ्त कुंडली"}
+          {usesHindiUi(locale) ? "मुफ्त कुंडली" : "Free kundli"}
         </Link>
       </p>
       <AdsterraSlot unit="300x250" />

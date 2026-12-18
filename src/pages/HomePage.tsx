@@ -9,7 +9,6 @@ import { MobileHomeGreeting } from "../components/MobileHomeGreeting";
 import { SeoFaq } from "../components/SeoFaq";
 import { AdsterraSlot } from "../components/ads/AdsterraSlot";
 import { useI18n } from "../i18n/context";
-import { LOCALES } from "../i18n/catalog";
 
 export function HomePage() {
   const { messages, meta, path, canonicalBase } = useI18n();
@@ -35,14 +34,6 @@ export function HomePage() {
         <title>{h.title}</title>
         <meta name="description" content={h.metaDescription} />
         <link rel="canonical" href={`${canonicalBase}/`} />
-        {LOCALES.filter((l) => l.code !== meta.code).map((l) => {
-          const href =
-            l.code === "hi"
-              ? `https://rashifal.net/`
-              : `https://rashifal.net/${l.code}/`;
-          return <link key={l.code} rel="alternate" hrefLang={l.code} href={href} />;
-        })}
-        <link rel="alternate" hrefLang="x-default" href="https://rashifal.net/" />
         <script type="application/ld+json">{JSON.stringify(JSON_LD)}</script>
       </Helmet>
 

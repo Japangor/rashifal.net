@@ -5,6 +5,7 @@ import { INDIAN_CITIES } from "../lib/kundli/cities";
 import { computeKundli } from "../lib/kundli/chart";
 import { ashtakootMatch } from "../lib/kundli/ashtakoot";
 import { aiChat } from "../lib/ai/api";
+import { usesHindiUi } from "../i18n/catalog";
 const KOOTA_LABEL: Record<string, { en: string; hi: string; max: number }> = {
   varna: { en: "Varna", hi: "वर्ण", max: 1 },
   vashya: { en: "Vashya", hi: "वश्य", max: 2 },
@@ -51,7 +52,7 @@ function ProfileForm({
 
 export function MatchPage() {
   const { locale, canonicalBase, path } = useI18n();
-  const hi = locale !== "en";
+  const hi = usesHindiUi(locale);
   const [bDate, setBDate] = useState("1994-08-15");
   const [bTime, setBTime] = useState("10:30");
   const [bCity, setBCity] = useState("delhi");

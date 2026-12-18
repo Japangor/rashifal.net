@@ -1,4 +1,4 @@
-import { writeFileSync } from "fs";
+import { readFileSync, writeFileSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 
@@ -8,12 +8,14 @@ const SIGNS = [
 ];
 const GUIDES = ["rashifal-kya-hai", "chandra-rashi-kaise-jane", "aaj-aur-kal-ka-rashifal", "kundli-lagna-chandra", "prem-rashifal"];
 
-const LOCALES = [
-  "hi", "en", "as", "bn", "brx", "doi", "gu", "kn", "ks", "kok", "mai", "ml", "mni", "mr", "ne", "or", "pa", "sa",
-  "sat", "sd", "ta", "te", "ur", "bho", "raj", "awa", "mag", "hne", "tul", "lus", "kha", "gbm",
-];
+// Only locales with genuine copy are listed (src/i18n/indexable.json); the rest are noindex.
+const POLICY = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "src", "i18n", "indexable.json"), "utf8"));
+const LOCALES = POLICY.locales;
+const HI_EN_ONLY = POLICY.hiEnOnly.map((r) => new RegExp(r));
+const hasCopy = (locale, path) => locale === "hi" || locale === "en" || !HI_EN_ONLY.some((re) => re.test(path));
 
-const TOP = ["hi", "en", "bn", "te", "ta", "mr", "gu", "pa"];
+// Dated pages only for a short window: older or far-future dates are near-duplicates of the daily page.
+const TOP = LOCALES.filter((l) => l === "hi" || l === "en");
 
 function dateWindow(pastDays, futureDays) {
   const out = [];
@@ -26,8 +28,8 @@ function dateWindow(pastDays, futureDays) {
   return out;
 }
 
-const DINANK_PAST = Number(process.env.DINANK_PAST || 14);
-const DINANK_FUTURE = Number(process.env.DINANK_FUTURE || process.env.FUTURE_DAYS || 90);
+const DINANK_PAST = Number(process.env.SITEMAP_DINANK_PAST || 2);
+const DINANK_FUTURE = Number(process.env.SITEMAP_DINANK_FUTURE || 14);
 const DINANK_DAYS = dateWindow(DINANK_PAST, DINANK_FUTURE);
 
 const CORE = [
@@ -64,7 +66,7 @@ function prefixLocale(locale, path) {
 const urls = [];
 for (const loc of LOCALES) {
   for (const p of CORE) {
-    urls.push(prefixLocale(loc, p));
+    if (hasCopy(loc, p)) urls.push(prefixLocale(loc, p));
   }
 }
 for (const loc of TOP) {

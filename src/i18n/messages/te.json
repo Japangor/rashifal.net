@@ -1,199 +1,141 @@
 {
-  "lang": {
-    "siteLanguage": "తెలుగు"
-  },
+  "lang": { "siteLanguage": "తెలుగు" },
   "nav": {
-    "home": "Home",
-    "today": "Today's horoscope",
-    "tomorrow": "Tomorrow",
-    "weekly": "Weekly",
-    "findRashi": "Find your sign",
-    "guides": "Guides"
+    "home": "హోమ్",
+    "today": "నేటి రాశిఫలం",
+    "tomorrow": "రేపు",
+    "weekly": "వారఫలం",
+    "findRashi": "మీ రాశి తెలుసుకోండి",
+    "kundli": "జాతకం",
+    "tools": "సాధనాలు",
+    "aiJyotish": "AI జ్యోతిష్యం",
+    "panchang": "పంచాంగం",
+    "guides": "జ్యోతిష్య గైడ్‌లు",
+    "apps": "యాప్‌లు"
   },
-  "footer": "Horoscopes are for general guidance—read by Moon sign (Chandra Rashi). For a personal chart, consult a jyotish.",
+  "footer": "రాశిఫలాలు సాధారణ మార్గదర్శనం కోసం మాత్రమే — చంద్ర రాశి ప్రకారం చదవండి. వ్యక్తిగత జాతకం కోసం జ్యోతిష్యుడిని సంప్రదించండి.",
   "home": {
-    "title": "Today's horoscope 2026 — 12 Moon signs | Rashifal.net",
-    "metaDescription": "Free horoscopes in English: daily, tomorrow, weekly, monthly and love. Pick your Moon sign from Aries to Pisces. Find sign by name letter.",
-    "h1": "తెలుగు — Today's horoscope by Moon sign",
-    "intro": "In Indian astrology, daily predictions are traditionally read for your Moon sign. Choose your rashi or use the first letter of your name.",
-    "pickSign": "Choose your sign",
-    "siteJsonLd": "Daily, weekly and love horoscopes for 12 Moon signs in English and Indian languages.",
-    "quickToday": "Today",
-    "quickTomorrow": "Tomorrow",
-    "quickWeekly": "Weekly",
-    "quickNameRashi": "Sign by name",
-    "featuresTitle": "What you get on Rashifal.net",
+    "title": "నేటి రాశిఫలం 2026 — 12 చంద్ర రాశులు | Rashifal.net",
+    "metaDescription": "తెలుగులో ఉచిత రాశిఫలాలు: నేడు, రేపు, వార, మాస, ప్రేమ ఫలాలు. మేషం నుంచి మీనం వరకు మీ చంద్ర రాశి ఎంచుకోండి. పేరు అక్షరంతో రాశి తెలుసుకోండి.",
+    "h1": "చంద్ర రాశి ప్రకారం నేటి రాశిఫలం",
+    "intro": "భారతీయ జ్యోతిష్యంలో దిన ఫలాలను సంప్రదాయంగా చంద్ర రాశి ఆధారంగా చూస్తారు. మీ రాశిని ఎంచుకోండి లేదా మీ పేరులోని మొదటి అక్షరంతో తెలుసుకోండి.",
+    "pickSign": "మీ రాశిని ఎంచుకోండి",
+    "siteJsonLd": "12 చంద్ర రాశులకు దిన, వార మరియు ప్రేమ రాశిఫలాలు — తెలుగు, ఇంగ్లీష్ మరియు భారతీయ భాషల్లో.",
+    "quickToday": "నేడు",
+    "quickTomorrow": "రేపు",
+    "quickWeekly": "వారఫలం",
+    "quickNameRashi": "పేరుతో రాశి",
+    "toolOpen": "తెరవండి",
+    "toolAiHint": "స్థానిక Ollama చాట్ — కావాలంటే జాతక వివరాలతో.",
+    "toolKundliHint": "జనన వివరాలతో ఉచిత లగ్న చక్రం — మీ బ్రౌజర్‌లోనే.",
+    "toolTodayHint": "మొత్తం 12 రాశులకు నేటి రాశిఫలం.",
+    "toolNameHint": "పేరు అక్షరాలు లేదా పుట్టిన తేదీతో మీ రాశి కనుగొనండి.",
+    "liveBadge": "ఈరోజు నవీకరించబడింది",
+    "heroKundli": "జాతకం రూపొందించండి",
+    "explorerHint": "ఒక రాశిని ఎంచుకోండి — కింద సారాంశం, స్కోర్లు వెంటనే మారుతాయి",
+    "readFull": "పూర్తి రాశిఫలం →",
+    "featuresTitle": "Rashifal.net లో మీకు లభించేవి",
     "features": [
-      {
-        "title": "12 Moon signs",
-        "desc": "Aries (Mesh) through Pisces (Meen)—Chandra rashi focused, not Western sun sign only."
-      },
-      {
-        "title": "Today, tomorrow, weekly",
-        "desc": "Hub pages plus per-sign readings with scores, remedy (upay), lucky number and colour."
-      },
-      {
-        "title": "Love & monthly",
-        "desc": "Dedicated love rashifal and monthly view for every sign."
-      },
-      {
-        "title": "Panchang strip",
-        "desc": "Indicative tithi and nakshatra for the day (confirm muhurat with a full panchang)."
-      },
-      {
-        "title": "Rashi finder",
-        "desc": "Guess Moon sign from naam akshar (first letter) or a simplified DOB hint."
-      },
-      {
-        "title": "30+ languages",
-        "desc": "తెలుగు, English, Hindi and scheduled Indian languages—switch anytime from the header."
-      }
+      { "title": "12 చంద్ర రాశులు", "desc": "మేషం (Aries) నుంచి మీనం (Pisces) వరకు — చంద్ర రాశి ఆధారితం, కేవలం పాశ్చాత్య సూర్య రాశి కాదు." },
+      { "title": "నేడు, రేపు, వారఫలం", "desc": "ప్రధాన పేజీలు మరియు ప్రతి రాశికి వివరమైన ఫలం — స్కోర్లు, పరిహారం (ఉపాయం), అదృష్ట సంఖ్య, శుభ రంగుతో." },
+      { "title": "ప్రేమ & మాస ఫలం", "desc": "ప్రతి రాశికి ప్రత్యేక ప్రేమ రాశిఫలం మరియు మాస ఫలం." },
+      { "title": "పంచాంగ పట్టీ", "desc": "రోజు తిథి, నక్షత్రాల సూచనాత్మక వివరాలు (ముహూర్తం కోసం పూర్తి పంచాంగం చూడండి)." },
+      { "title": "రాశి ఫైండర్", "desc": "నామ అక్షరం (మొదటి అక్షరం) లేదా సరళీకృత పుట్టిన తేదీ సూచనతో చంద్ర రాశిని అంచనా వేయండి." },
+      { "title": "30+ భాషలు", "desc": "తెలుగు, హిందీ, ఇంగ్లీష్ మరియు షెడ్యూల్డ్ భారతీయ భాషలు — హెడర్ నుంచి ఎప్పుడైనా మార్చుకోండి." },
+      { "title": "జాతక చక్రం", "desc": "లాహిరి అయనాంశతో లగ్నం, చంద్ర రాశి, నక్షత్రం మరియు ఉత్తర భారత శైలి చక్రం — బ్రౌజర్‌లో ఉచితంగా." },
+      { "title": "రాశి కథలు", "desc": "ప్రతి రాశికి రోజువారీ పౌరాణిక కథ మరియు 8 భాషల్లో తేదీవారీ రాశిఫల పేజీలు — నిర్ణీత సమయాల్లో ఆటోమేటిక్‌గా నవీకరణ." }
     ],
-    "faqTitle": "Frequently asked questions",
+    "faqTitle": "తరచుగా అడిగే ప్రశ్నలు",
     "faq": [
-      {
-        "q": "Should I read by name sign or birth Moon sign?",
-        "a": "Experts recommend daily predictions for your birth Moon sign. Without a kundli, choosing by the first letter of your name is a common practice."
-      },
-      {
-        "q": "Moon sign or sun sign?",
-        "a": "Rashifal.net focuses on Chandra rashi. Western sun signs are different—read accordingly."
-      },
-      {
-        "q": "How is the daily horoscope calculated?",
-        "a": "Classical jyotish uses transits, panchang and planetary positions. Here we offer educational seeded text; precise predictions need a birth chart."
-      },
-      {
-        "q": "Is the horoscope 100% accurate?",
-        "a": "Sign-based readings are general guidance. Personal dasha and birth time change outcomes."
-      }
+      { "q": "రాశిఫలాన్ని నామ రాశితో చదవాలా, జన్మ చంద్ర రాశితో చదవాలా?", "a": "దిన ఫలాలను జన్మ చంద్ర రాశి ప్రకారం చూడాలని నిపుణులు సూచిస్తారు. జాతకం లేకపోతే, పేరులోని మొదటి అక్షరంతో రాశిని ఎంచుకోవడం సాధారణ పద్ధతి." },
+      { "q": "చంద్ర రాశా లేక సూర్య రాశా?", "a": "Rashifal.net చంద్ర రాశిపై దృష్టి పెడుతుంది. పాశ్చాత్య సూర్య రాశులు వేరు — ఆ విధంగానే చదవండి." },
+      { "q": "దిన రాశిఫలాన్ని ఎలా లెక్కిస్తారు?", "a": "సంప్రదాయ జ్యోతిష్యంలో గోచారం, పంచాంగం, గ్రహ స్థితులను చూస్తారు. ఇక్కడ అవగాహన కోసం సాధారణ ఫలాలు ఇస్తున్నాం; ఖచ్చితమైన ఫలితాలకు జాతకం అవసరం." },
+      { "q": "రాశిఫలం 100% ఖచ్చితంగా ఉంటుందా?", "a": "రాశి ఆధారిత ఫలాలు సాధారణ మార్గదర్శనం మాత్రమే. వ్యక్తిగత దశ, జనన సమయం ఫలితాలను మార్చగలవు." }
     ]
   },
   "hub": {
     "aaj": {
-      "title": "Today's horoscope — all 12 signs | Rashifal.net",
-      "desc": "Today's horoscope from Aries to Pisces—health, wealth, love, career and remedies.",
-      "h1": "Today's horoscope — 12 signs"
+      "title": "నేటి రాశిఫలం — మొత్తం 12 రాశులు | Rashifal.net",
+      "desc": "మేషం నుంచి మీనం వరకు నేటి రాశిఫలం — ఆరోగ్యం, ధనం, ప్రేమ, ఉద్యోగం, పరిహారాలు.",
+      "h1": "నేటి రాశిఫలం — 12 రాశులు"
     },
     "kal": {
-      "title": "Tomorrow's horoscope — how will tomorrow be?",
-      "desc": "Tomorrow's horoscope for all Moon signs.",
-      "h1": "Tomorrow's horoscope"
+      "title": "రేపటి రాశిఫలం — రేపు మీకు ఎలా ఉంటుంది?",
+      "desc": "అన్ని చంద్ర రాశులకు రేపటి రాశిఫలం.",
+      "h1": "రేపటి రాశిఫలం"
     },
     "saptahik": {
-      "title": "Weekly horoscope",
-      "desc": "This week's horoscope for all 12 Moon signs.",
-      "h1": "Weekly horoscope"
+      "title": "వార రాశిఫలం",
+      "desc": "12 చంద్ర రాశులకు ఈ వారం రాశిఫలం.",
+      "h1": "వార రాశిఫలం"
     },
-    "pickSign": "Pick your Moon sign to read the full forecast."
+    "pickSign": "పూర్తి ఫలం చదవడానికి మీ చంద్ర రాశిని ఎంచుకోండి."
   },
   "sign": {
-    "breadcrumbHome": "Home",
-    "breadcrumbHub": "Horoscope",
-    "nameLetters": "Name letters",
-    "datesNote": "Traditional date range (solar sign reference). For Moon sign, a birth chart is best.",
-    "upayLabel": "Remedy",
-    "luckyNumber": "Lucky number",
-    "luckyColor": "Colour",
-    "tabs": {
-      "today": "Today",
-      "tomorrow": "Tomorrow",
-      "weekly": "Weekly",
-      "love": "Love",
-      "monthly": "Monthly"
-    }
+    "breadcrumbHome": "హోమ్",
+    "breadcrumbHub": "రాశిఫలం",
+    "nameLetters": "నామ అక్షరాలు",
+    "datesNote": "సంప్రదాయ తేదీ పరిధి (సూర్య రాశి సూచన). చంద్ర రాశి కోసం జాతకం చూడటం ఉత్తమం.",
+    "upayLabel": "పరిహారం",
+    "luckyNumber": "అదృష్ట సంఖ్య",
+    "luckyColor": "శుభ రంగు",
+    "tabs": { "today": "నేడు", "tomorrow": "రేపు", "weekly": "వారఫలం", "love": "ప్రేమ", "monthly": "మాసఫలం" }
   },
   "scores": {
-    "health": "Health",
-    "wealth": "Wealth",
-    "family": "Family",
-    "love": "Love",
-    "career": "Career",
-    "marriage": "Marriage"
+    "health": "ఆరోగ్యం",
+    "wealth": "ధనం",
+    "family": "కుటుంబం",
+    "love": "ప్రేమ",
+    "career": "ఉద్యోగం",
+    "marriage": "వివాహం"
   },
   "panchang": {
-    "tithiPrefix": "Tithi (indicative)",
-    "nakshatraPrefix": "Nakshatra (indicative)",
-    "note": "Indicative lunar panchang—verify exact tithi/muhurat with a panchang or astrologer."
+    "tithiPrefix": "తిథి (సూచనాత్మకం)",
+    "nakshatraPrefix": "నక్షత్రం (సూచనాత్మకం)",
+    "note": "సూచనాత్మక చాంద్రమాన పంచాంగం — ఖచ్చితమైన తిథి/ముహూర్తాన్ని పంచాంగం లేదా జ్యోతిష్యుడి ద్వారా నిర్ధారించుకోండి."
   },
   "calculator": {
-    "title": "What is my rashi? — Name letter & birth date | Rashifal.net",
-    "metaDescription": "Find rashi from the first letter of your name or a birth-date hint. Aries to Pisces—free rashi calculator.",
-    "h1": "How to find your sign?",
-    "intro": "Name rashi (first letter) tells which Moon sign reading to open. Date hint is a simplified solar-style cue—a full kundli gives exact Chandra rashi.",
-    "byName": "By name (naam rashi)",
-    "namePlaceholder": "e.g. Anjali, Rahul…",
-    "nameNote": "By first letter of name",
-    "byDob": "By birth date (hint)",
-    "dobNote": "Simplified solar-sign style hint",
-    "readHoroscope": "Read horoscope",
-    "letterTableTitle": "Name letters for 12 signs",
-    "dobResultNote": "Date-range hint — birth chart recommended for Moon sign"
+    "title": "నా రాశి ఏమిటి? — పేరు అక్షరం & పుట్టిన తేదీ | Rashifal.net",
+    "metaDescription": "మీ పేరులోని మొదటి అక్షరం లేదా పుట్టిన తేదీ సూచనతో రాశి తెలుసుకోండి. మేషం నుంచి మీనం వరకు — ఉచిత రాశి కాలిక్యులేటర్.",
+    "h1": "మీ రాశిని ఎలా తెలుసుకోవాలి?",
+    "intro": "నామ రాశి (మొదటి అక్షరం) ఏ చంద్ర రాశి ఫలం చదవాలో చెబుతుంది. తేదీ సూచన సరళీకృత సూర్య రాశి తరహా సంకేతం మాత్రమే — ఖచ్చితమైన చంద్ర రాశి పూర్తి జాతకంతోనే తెలుస్తుంది.",
+    "byName": "పేరుతో (నామ రాశి)",
+    "namePlaceholder": "ఉదా: అంజలి, రాహుల్…",
+    "nameNote": "పేరులోని మొదటి అక్షరం ప్రకారం",
+    "byDob": "పుట్టిన తేదీతో (సూచన)",
+    "dobNote": "సరళీకృత సూర్య రాశి తరహా సూచన",
+    "readHoroscope": "రాశిఫలం చదవండి",
+    "letterTableTitle": "12 రాశుల నామ అక్షరాలు",
+    "dobResultNote": "తేదీ పరిధి సూచన — చంద్ర రాశి కోసం జాతకం చూడటం మంచిది"
   },
   "guide": {
-    "indexTitle": "Jyotish guides | Rashifal.net",
-    "indexDesc": "Articles on rashifal, Moon sign and daily predictions in Hindi and English.",
-    "indexH1": "Astrology guides"
+    "indexTitle": "జ్యోతిష్య గైడ్‌లు | Rashifal.net",
+    "indexDesc": "రాశిఫలం, చంద్ర రాశి మరియు దిన ఫలాలపై హిందీ, ఇంగ్లీష్ వ్యాసాలు.",
+    "indexH1": "జ్యోతిష్య మార్గదర్శకాలు"
   },
   "signs": {
-    "mesh": {
-      "name": "మేషం",
-      "dates": "21 Mar – 19 Apr"
-    },
-    "vrishabh": {
-      "name": "వృషభం",
-      "dates": "20 Apr – 20 May"
-    },
-    "mithun": {
-      "name": "మిథునం",
-      "dates": "21 May – 20 Jun"
-    },
-    "kark": {
-      "name": "కర్కాటకం",
-      "dates": "21 Jun – 22 Jul"
-    },
-    "singh": {
-      "name": "సింహం",
-      "dates": "23 Jul – 22 Aug"
-    },
-    "kanya": {
-      "name": "కన్య",
-      "dates": "23 Aug – 22 Sep"
-    },
-    "tula": {
-      "name": "తులా",
-      "dates": "23 Sep – 22 Oct"
-    },
-    "vrishchik": {
-      "name": "వృశ్చికం",
-      "dates": "23 Oct – 21 Nov"
-    },
-    "dhanu": {
-      "name": "ధనుస్సు",
-      "dates": "22 Nov – 21 Dec"
-    },
-    "makar": {
-      "name": "మకరం",
-      "dates": "22 Dec – 19 Jan"
-    },
-    "kumbh": {
-      "name": "కుంభం",
-      "dates": "20 Jan – 18 Feb"
-    },
-    "meen": {
-      "name": "మీనం",
-      "dates": "19 Feb – 20 Mar"
-    }
+    "mesh": { "name": "మేషం", "dates": "21 మార్చి – 19 ఏప్రిల్" },
+    "vrishabh": { "name": "వృషభం", "dates": "20 ఏప్రిల్ – 20 మే" },
+    "mithun": { "name": "మిథునం", "dates": "21 మే – 20 జూన్" },
+    "kark": { "name": "కర్కాటకం", "dates": "21 జూన్ – 22 జూలై" },
+    "singh": { "name": "సింహం", "dates": "23 జూలై – 22 ఆగస్టు" },
+    "kanya": { "name": "కన్య", "dates": "23 ఆగస్టు – 22 సెప్టెంబర్" },
+    "tula": { "name": "తులా", "dates": "23 సెప్టెంబర్ – 22 అక్టోబర్" },
+    "vrishchik": { "name": "వృశ్చికం", "dates": "23 అక్టోబర్ – 21 నవంబర్" },
+    "dhanu": { "name": "ధనుస్సు", "dates": "22 నవంబర్ – 21 డిసెంబర్" },
+    "makar": { "name": "మకరం", "dates": "22 డిసెంబర్ – 19 జనవరి" },
+    "kumbh": { "name": "కుంభం", "dates": "20 జనవరి – 18 ఫిబ్రవరి" },
+    "meen": { "name": "మీనం", "dates": "19 ఫిబ్రవరి – 20 మార్చి" }
   },
   "meta": {
-    "signRashiSuffix": "rashi",
+    "signRashiSuffix": "రాశిఫలం",
     "metaDescriptionPeriod": {
-      "daily": "Today's",
-      "tomorrow": "Tomorrow's",
-      "weekly": "Weekly",
-      "love": "Love",
-      "monthly": "Monthly"
+      "daily": "నేటి",
+      "tomorrow": "రేపటి",
+      "weekly": "వార",
+      "love": "ప్రేమ",
+      "monthly": "మాస"
     },
-    "metaDescriptionTail": "— health, wealth, career, love & remedies. Read free on rashifal.net."
+    "metaDescriptionTail": "— ఆరోగ్యం, ధనం, ఉద్యోగం, ప్రేమ & పరిహారాలు. rashifal.net లో ఉచితంగా చదవండి."
   }
 }

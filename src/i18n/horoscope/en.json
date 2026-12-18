@@ -1,5 +1,15 @@
 {
-  "colors": ["Red", "Yellow", "Green", "Blue", "White", "Pink", "Cream", "Orange", "Violet"],
+  "colors": [
+    "Red",
+    "Yellow",
+    "Green",
+    "Blue",
+    "White",
+    "Pink",
+    "Cream",
+    "Orange",
+    "Violet"
+  ],
   "openers": [
     "Today favours keeping balance in your routine.",
     "Planetary movement may feel brisk—stay patient.",
@@ -29,5 +39,20 @@
     "love": "Love horoscope"
   },
   "loveTwist": " A good day to speak openly in relationships.",
-  "summarySuffix": " sign —"
+  "summarySuffix": " sign —",
+  "transitLead": "Moon in {moon}, your {ord} house.",
+  "ordinals": [
+    "1st",
+    "2nd",
+    "3rd",
+    "4th",
+    "5th",
+    "6th",
+    "7th",
+    "8th",
+    "9th",
+    "10th",
+    "11th",
+    "12th"
+  ]
 }

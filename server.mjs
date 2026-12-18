@@ -29,6 +29,52 @@ const MIMES = {
   ".webmanifest": "application/manifest+json",
 };
 
+// ---- Server render (dist-ssr/entry-server.js from `vite build --ssr`) ----
+// Every HTML URL gets its own title, description, canonical, lang and page body, instead of
+// one identical SPA shell for all ~12k URLs (Search Console: "Duplicate, Google chose
+// different canonical"). Falls back to the plain shell if the bundle is missing or throws.
+const SSR_ENTRY = path.join(appRoot, "dist-ssr", "entry-server.js");
+let ssrRender = null;
+if (fs.existsSync(SSR_ENTRY)) {
+  try {
+    ssrRender = (await import(SSR_ENTRY)).render;
+  } catch (e) {
+    console.error("ssr: bundle failed to load:", e instanceof Error ? e.message : e);
+  }
+}
+const SSR_TTL_MS = 10 * 60 * 1000;
+const SSR_MAX = 3000;
+const ssrCache = new Map();
+let shellHtml = null;
+
+function shell() {
+  if (shellHtml === null) {
+    const f = path.join(STATIC, "index.html");
+    shellHtml = fs.existsSync(f) ? fs.readFileSync(f, "utf8") : "";
+  }
+  return shellHtml;
+}
+
+async function renderPage(urlPath) {
+  const key = urlPath;
+  const hit = ssrCache.get(key);
+  if (hit && Date.now() - hit.at < SSR_TTL_MS) return hit.html;
+  const base = shell();
+  if (!ssrRender || !base) return null;
+  const r = await ssrRender(urlPath);
+  let html = base;
+  if (r.htmlAttributes) html = html.replace(/<html[^>]*>/i, `<html ${r.htmlAttributes}>`);
+  if (r.title) html = html.replace(/<title>[\s\S]*?<\/title>/i, r.title);
+  if (/<meta[^>]+name="description"/i.test(r.head)) html = html.replace(/<meta\s+name="description"[^>]*>\s*/i, "");
+  html = html.replace(/<link\s+rel="canonical"[^>]*>\s*/gi, "");
+  if (/name="robots"/i.test(r.head)) html = html.replace(/<meta\s+name="robots"[^>]*>\s*/i, "");
+  html = html.replace("</head>", `${r.head}\n</head>`);
+  html = html.replace('<div id="root"></div>', `<div id="root">${r.html}</div>`);
+  if (ssrCache.size >= SSR_MAX) ssrCache.delete(ssrCache.keys().next().value);
+  ssrCache.set(key, { at: Date.now(), html });
+  return html;
+}
+
 let cronBusy = false;
 /** @type {{ at: string; ok: boolean; files?: number } | null} */
 let lastCron = null;
@@ -74,13 +120,6 @@ function tryStatic(urlPath, res) {
     else if (urlPath.startsWith("/astro/daily/")) cache = 3600;
     else if (urlPath.startsWith("/astro/")) cache = 300;
     sendFile(res, filePath, cache);
-    return true;
-  }
-
-  const base = urlPath.endsWith("/") ? urlPath : `${urlPath}/`;
-  const prerendered = path.join(STATIC, base, "index.html");
-  if (fs.existsSync(prerendered)) {
-    sendFile(res, prerendered, 0);
     return true;
   }
 
@@ -221,6 +260,24 @@ const server = http.createServer(async (req, res) => {
   }
   if (req.method === "HEAD") {
     return send(res, 200, "");
+  }
+
+  // Hindi is the default locale and lives at "/": /hi/x is the same page as /x.
+  if (url.pathname === "/hi" || url.pathname.startsWith("/hi/")) {
+    const to = url.pathname.slice(3) || "/";
+    return send(res, 301, "", { Location: to + url.search });
+  }
+
+  const ext = path.extname(url.pathname);
+  if (!ext && !url.pathname.startsWith("/api/") && !url.pathname.startsWith("/astro/")) {
+    try {
+      const html = await renderPage(url.pathname);
+      if (html) {
+        return send(res, 200, html, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" });
+      }
+    } catch (e) {
+      console.error("ssr:", url.pathname, e instanceof Error ? e.message : e);
+    }
   }
 
   tryStatic(url.pathname, res);

@@ -4,10 +4,11 @@ import { useI18n } from "../i18n/context";
 import { INDIAN_CITIES } from "../lib/kundli/cities";
 import { fetchPanchang, fetchTransits } from "../lib/ai/api";
 import { SIGNS } from "../lib/signs";
+import { usesHindiUi } from "../i18n/catalog";
 
 export function PanchangNowPage() {
   const { locale, canonicalBase } = useI18n();
-  const hi = locale !== "en";
+  const hi = usesHindiUi(locale);
   const [cityId, setCityId] = useState("delhi");
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [panchang, setPanchang] = useState<Record<string, unknown> | null>(null);

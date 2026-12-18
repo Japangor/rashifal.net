@@ -1,0 +1,30 @@
+{
+  "_comment": "Locales whose menus AND readings are written in that language. Only these are indexed, listed in hreflang and in the sitemap; the rest render with noindex,follow until they have real text. Pages matching hiEnOnly exist only in Hindi/English copy (tools, guides, dated stories), so other locales of those pages are noindex too.",
+  "locales": [
+    "hi",
+    "en",
+    "bn",
+    "te",
+    "ta",
+    "mr",
+    "gu",
+    "kn",
+    "ml",
+    "pa",
+    "or",
+    "ur",
+    "as",
+    "ne"
+  ],
+  "hiEnOnly": [
+    "^/kundli",
+    "^/match",
+    "^/ai-jyotish",
+    "^/tools",
+    "^/panchang",
+    "^/apps",
+    "^/guide",
+    "/kahani$",
+    "/dinank/"
+  ]
+}

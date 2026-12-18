@@ -1,15 +1,24 @@
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { MobileDock } from "./MobileDock";
 import { MobileOpenAppBar } from "./MobileOpenAppBar";
 import { Starfield } from "./Starfield";
 import { Helmet } from "react-helmet-async";
 import { useI18n } from "../i18n/context";
+import { DEFAULT_LOCALE, indexableLocalesFor, isLocaleCode } from "../i18n/catalog";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { AdRail } from "./ads/AdRail";
 import { AdNetworkScripts } from "./ads/AdNetworkScripts";
 
 export function Layout() {
-  const { messages, meta, path } = useI18n();
+  const { messages, meta, path, locale } = useI18n();
+  const { pathname } = useLocation();
+  // Path without the locale prefix, for hreflang alternates.
+  const first = pathname.split("/")[1];
+  const barePath = isLocaleCode(first) ? pathname.slice(first.length + 1) || "/" : pathname;
+  const hrefFor = (code: string) =>
+    code === DEFAULT_LOCALE ? `https://rashifal.net${barePath}` : `https://rashifal.net/${code}${barePath === "/" ? "" : barePath}`;
+  const alternates = indexableLocalesFor(barePath);
+  const indexable = alternates.includes(locale);
 
   const NAV = [
     { to: path("/"), label: messages.nav.home },
@@ -30,6 +39,12 @@ export function Layout() {
       <Helmet>
         <html lang={meta.intl} dir={meta.dir} />
         <meta name="theme-color" content="#1a1033" />
+        <meta name="robots" content={indexable ? "index, follow, max-image-preview:large" : "noindex, follow"} />
+        {indexable &&
+          alternates.map((code) => (
+            <link key={code} rel="alternate" hrefLang={code} href={hrefFor(code)} />
+          ))}
+        {indexable && <link rel="alternate" hrefLang="x-default" href={hrefFor(DEFAULT_LOCALE)} />}
       </Helmet>
       <header className="sticky top-0 z-40 border-b border-cosmos-line/80 bg-cosmos/95 backdrop-blur-xl md:bg-cosmos/90">
         <div className="mx-auto max-w-5xl px-4 py-2.5 md:py-3 flex items-center justify-between gap-3">

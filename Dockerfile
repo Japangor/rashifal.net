@@ -13,6 +13,7 @@ ENV STATIC_ROOT=/app/dist
 COPY package.json package-lock.json* ./
 RUN npm ci --omit=dev 2>/dev/null || npm install --omit=dev
 COPY --from=build /app/dist ./dist
+COPY --from=build /app/dist-ssr ./dist-ssr
 COPY server.mjs ./
 COPY server ./server
 COPY lib ./lib

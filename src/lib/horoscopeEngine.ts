@@ -92,10 +92,18 @@ export function generateReading(
   };
 
   const moonSignIdx = siderealPlanetSigns(istReferenceTime(iso)).Moon;
-  const moonSignEn = SIGNS[moonSignIdx]?.en ?? "Moon";
+  const moonSign = SIGNS[moonSignIdx];
+  const moonSignEn = moonSign?.en ?? "Moon";
+  // Localized when the pack has a template; English stays the fallback.
+  const moonName = moonSign ? messages.signs[moonSign.id]?.name ?? moonSignEn : moonSignEn;
   const transitLead =
     period === "daily" || period === "tomorrow"
-      ? `Moon in ${moonSignEn}, your ${moonH}th house. `
+      ? pack.transitLead
+        ? `${pack.transitLead
+            .replace("{moon}", moonName)
+            .replace("{ord}", pack.ordinals?.[moonH - 1] ?? String(moonH))
+            .replace("{house}", String(moonH))} `
+        : `Moon in ${moonSignEn}, your ${moonH}th house. `
       : "";
 
   const summary = `${signName}${pack.summarySuffix} ${transitLead}${opener}${loveTwist}`.trim();
@@ -112,7 +120,7 @@ export function generateReading(
   };
 
   return {
-    title: `${periodLabel} — ${signName} (${sign.en})`,
+    title: signName === sign.en ? `${periodLabel} — ${signName}` : `${periodLabel} — ${signName} (${sign.en})`,
     dateLabel: formatDate(d, intl),
     summary,
     body,

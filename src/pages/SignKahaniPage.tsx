@@ -4,6 +4,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { useI18n } from "../i18n/context";
 import { loadDailyContent, todayIso, type DailyAstroContent } from "../lib/dailyContent";
 import { signById } from "../lib/signs";
+import { usesHindiUi } from "../i18n/catalog";
 
 export function SignKahaniPage() {
   const { signId = "" } = useParams();
@@ -29,11 +30,11 @@ export function SignKahaniPage() {
       </Helmet>
       <nav className="text-xs text-stone-500 mb-4">
         <Link to={path("/")}>{messages.sign.breadcrumbHome}</Link> /{" "}
-        <Link to={path(`/rashifal/${sign.id}`)}>{signName}</Link> / {locale === "en" ? "Story" : "कथा"}
+        <Link to={path(`/rashifal/${sign.id}`)}>{signName}</Link> / {usesHindiUi(locale) ? "कथा" : "Story"}
       </nav>
       <article className="prose prose-invert max-w-none">
         <h1 className="text-2xl font-bold">
-          {content?.kahaniTitle ?? `${signName} — ${locale === "en" ? "today's story" : "आज की कथा"}`}
+          {content?.kahaniTitle ?? `${signName} — ${usesHindiUi(locale) ? "आज की कथा" : "today's story"}`}
         </h1>
         <p className="text-stone-400 text-sm">{date}</p>
         {content ? (
@@ -43,11 +44,11 @@ export function SignKahaniPage() {
         )}
         <p className="text-sm text-stone-500 mt-6">
           <Link className="text-saffron" to={path(`/rashifal/${sign.id}/dinank/${date}`)}>
-            {locale === "en" ? "Full horoscope for this date" : "इस दिन का पूरा राशिफल"}
+            {usesHindiUi(locale) ? "इस दिन का पूरा राशिफल" : "Full horoscope for this date"}
           </Link>
           {" · "}
           <Link className="text-saffron" to={path("/kundli")}>
-            {locale === "en" ? "Make kundli" : "कुंडली बनाएं"}
+            {usesHindiUi(locale) ? "कुंडली बनाएं" : "Make kundli"}
           </Link>
         </p>
       </article>

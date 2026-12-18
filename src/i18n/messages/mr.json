@@ -3,197 +3,219 @@
     "siteLanguage": "मराठी"
   },
   "nav": {
-    "home": "Home",
-    "today": "Today's horoscope",
-    "tomorrow": "Tomorrow",
-    "weekly": "Weekly",
-    "findRashi": "Find your sign",
-    "guides": "Guides"
+    "home": "मुख्यपृष्ठ",
+    "today": "आजचे राशीभविष्य",
+    "tomorrow": "उद्या",
+    "weekly": "साप्ताहिक",
+    "findRashi": "तुमची रास शोधा",
+    "kundli": "कुंडली",
+    "tools": "साधने",
+    "aiJyotish": "AI ज्योतिष",
+    "panchang": "पंचांग",
+    "guides": "मार्गदर्शक",
+    "apps": "ॲप्स"
   },
-  "footer": "Horoscopes are for general guidance—read by Moon sign (Chandra Rashi). For a personal chart, consult a jyotish.",
+  "footer": "राशीभविष्य हे केवळ सर्वसाधारण मार्गदर्शनासाठी आहे—चंद्र राशीनुसार वाचा. वैयक्तिक कुंडलीसाठी ज्योतिषाचा सल्ला घ्या.",
   "home": {
-    "title": "Today's horoscope 2026 — 12 Moon signs | Rashifal.net",
-    "metaDescription": "Free horoscopes in English: daily, tomorrow, weekly, monthly and love. Pick your Moon sign from Aries to Pisces. Find sign by name letter.",
-    "h1": "मराठी — Today's horoscope by Moon sign",
-    "intro": "In Indian astrology, daily predictions are traditionally read for your Moon sign. Choose your rashi or use the first letter of your name.",
-    "pickSign": "Choose your sign",
-    "siteJsonLd": "Daily, weekly and love horoscopes for 12 Moon signs in English and Indian languages.",
-    "quickToday": "Today",
-    "quickTomorrow": "Tomorrow",
-    "quickWeekly": "Weekly",
-    "quickNameRashi": "Sign by name",
-    "featuresTitle": "What you get on Rashifal.net",
+    "title": "आजचे राशीभविष्य 2026 — 12 चंद्र राशी | Rashifal.net",
+    "metaDescription": "मराठीत मोफत राशीभविष्य: आजचे, उद्याचे, साप्ताहिक, मासिक आणि प्रेम राशीभविष्य. मेष ते मीन तुमची चंद्र रास निवडा. नावाच्या अक्षरावरून रास ओळखा.",
+    "h1": "चंद्र राशीनुसार आजचे राशीभविष्य",
+    "intro": "भारतीय ज्योतिषशास्त्रात दैनिक भविष्य पारंपरिकपणे तुमच्या चंद्र राशीवरून पाहिले जाते. तुमची रास निवडा किंवा नावाचे पहिले अक्षर वापरा.",
+    "pickSign": "तुमची रास निवडा",
+    "siteJsonLd": "12 चंद्र राशींसाठी दैनिक, साप्ताहिक आणि प्रेम राशीभविष्य — इंग्रजी आणि भारतीय भाषांमध्ये.",
+    "quickToday": "आज",
+    "quickTomorrow": "उद्या",
+    "quickWeekly": "साप्ताहिक",
+    "quickNameRashi": "नावावरून रास",
+    "toolOpen": "उघडा",
+    "toolAiHint": "ऐच्छिक जन्मकुंडली संदर्भासह स्थानिक Ollama चॅट.",
+    "toolKundliHint": "जन्मतपशीलांवरून मोफत लग्न कुंडली—तुमच्या ब्राउझरमध्येच.",
+    "toolTodayHint": "सर्व 12 राशींचे आजचे राशीभविष्य.",
+    "toolNameHint": "नावाच्या अक्षरांवरून किंवा जन्मतारखेवरून तुमची रास शोधा.",
+    "liveBadge": "आज अद्ययावत",
+    "heroKundli": "कुंडली तयार करा",
+    "explorerHint": "एखाद्या राशीवर टॅप करा — खाली पूर्वावलोकन आणि गुण लगेच बदलतील",
+    "readFull": "संपूर्ण राशीभविष्य →",
+    "featuresTitle": "Rashifal.net वर तुम्हाला काय मिळते",
     "features": [
       {
-        "title": "12 Moon signs",
-        "desc": "Aries (Mesh) through Pisces (Meen)—Chandra rashi focused, not Western sun sign only."
+        "title": "12 चंद्र राशी",
+        "desc": "मेष ते मीन—चंद्र राशीवर आधारित, केवळ पाश्चात्त्य सूर्य राशी नव्हे."
       },
       {
-        "title": "Today, tomorrow, weekly",
-        "desc": "Hub pages plus per-sign readings with scores, remedy (upay), lucky number and colour."
+        "title": "आज, उद्या, साप्ताहिक",
+        "desc": "मुख्य पाने तसेच गुण, उपाय, शुभ अंक आणि रंगासह प्रत्येक राशीचे स्वतंत्र भविष्य."
       },
       {
-        "title": "Love & monthly",
-        "desc": "Dedicated love rashifal and monthly view for every sign."
+        "title": "प्रेम आणि मासिक",
+        "desc": "प्रत्येक राशीसाठी स्वतंत्र प्रेम राशीभविष्य आणि मासिक भविष्य."
       },
       {
-        "title": "Panchang strip",
-        "desc": "Indicative tithi and nakshatra for the day (confirm muhurat with a full panchang)."
+        "title": "पंचांग पट्टी",
+        "desc": "दिवसाची अंदाजे तिथी आणि नक्षत्र (मुहूर्त संपूर्ण पंचांगात तपासा)."
       },
       {
-        "title": "Rashi finder",
-        "desc": "Guess Moon sign from naam akshar (first letter) or a simplified DOB hint."
+        "title": "रास शोधक",
+        "desc": "नावाच्या पहिल्या अक्षरावरून (नामाक्षर) किंवा सोप्या जन्मतारीख संकेतावरून चंद्र रास ओळखा."
       },
       {
-        "title": "30+ languages",
-        "desc": "मराठी, English, Hindi and scheduled Indian languages—switch anytime from the header."
+        "title": "30+ भाषा",
+        "desc": "इंग्रजी, हिंदी आणि अनुसूचित भारतीय भाषा—वरच्या पट्टीतून कधीही भाषा बदला."
+      },
+      {
+        "title": "कुंडली निर्माता",
+        "desc": "लग्न, चंद्र रास, नक्षत्र आणि उत्तर भारतीय मांडणीसह लाहिरी निरयन कुंडली—ब्राउझरमध्ये मोफत."
+      },
+      {
+        "title": "राशी कथा",
+        "desc": "प्रत्येक राशीसाठी दररोज एक पौराणिक कथा आणि 8 भाषांमध्ये दिनांकित राशीभविष्य पाने—नियोजित प्रक्रियांद्वारे नियमित अद्ययावत."
       }
     ],
-    "faqTitle": "Frequently asked questions",
+    "faqTitle": "वारंवार विचारले जाणारे प्रश्न",
     "faq": [
       {
-        "q": "Should I read by name sign or birth Moon sign?",
-        "a": "Experts recommend daily predictions for your birth Moon sign. Without a kundli, choosing by the first letter of your name is a common practice."
+        "q": "नावाच्या राशीनुसार वाचावे की जन्मचंद्र राशीनुसार?",
+        "a": "तज्ज्ञ दैनिक भविष्य जन्माच्या चंद्र राशीनुसार पाहण्याचा सल्ला देतात. कुंडली नसल्यास नावाच्या पहिल्या अक्षरावरून रास निवडणे ही प्रचलित पद्धत आहे."
       },
       {
-        "q": "Moon sign or sun sign?",
-        "a": "Rashifal.net focuses on Chandra rashi. Western sun signs are different—read accordingly."
+        "q": "चंद्र रास की सूर्य रास?",
+        "a": "Rashifal.net चंद्र राशीवर लक्ष केंद्रित करते. पाश्चात्त्य सूर्य राशी वेगळ्या असतात—त्यानुसार वाचा."
       },
       {
-        "q": "How is the daily horoscope calculated?",
-        "a": "Classical jyotish uses transits, panchang and planetary positions. Here we offer educational seeded text; precise predictions need a birth chart."
+        "q": "दैनिक राशीभविष्य कसे काढले जाते?",
+        "a": "पारंपरिक ज्योतिषात गोचर, पंचांग आणि ग्रहस्थिती यांचा वापर होतो. येथे आम्ही शैक्षणिक स्वरूपाचा नमुना मजकूर देतो; अचूक भविष्यासाठी जन्मकुंडली आवश्यक आहे."
       },
       {
-        "q": "Is the horoscope 100% accurate?",
-        "a": "Sign-based readings are general guidance. Personal dasha and birth time change outcomes."
+        "q": "राशीभविष्य 100% अचूक असते का?",
+        "a": "राशीवर आधारित भविष्य हे सर्वसाधारण मार्गदर्शन आहे. वैयक्तिक दशा आणि जन्मवेळ यांमुळे फळ बदलू शकते."
       }
     ]
   },
   "hub": {
     "aaj": {
-      "title": "Today's horoscope — all 12 signs | Rashifal.net",
-      "desc": "Today's horoscope from Aries to Pisces—health, wealth, love, career and remedies.",
-      "h1": "Today's horoscope — 12 signs"
+      "title": "आजचे राशीभविष्य — सर्व 12 राशी | Rashifal.net",
+      "desc": "मेष ते मीन आजचे राशीभविष्य—आरोग्य, धन, प्रेम, करिअर आणि उपाय.",
+      "h1": "आजचे राशीभविष्य — 12 राशी"
     },
     "kal": {
-      "title": "Tomorrow's horoscope — how will tomorrow be?",
-      "desc": "Tomorrow's horoscope for all Moon signs.",
-      "h1": "Tomorrow's horoscope"
+      "title": "उद्याचे राशीभविष्य — उद्याचा दिवस कसा जाईल?",
+      "desc": "सर्व चंद्र राशींचे उद्याचे राशीभविष्य.",
+      "h1": "उद्याचे राशीभविष्य"
     },
     "saptahik": {
-      "title": "Weekly horoscope",
-      "desc": "This week's horoscope for all 12 Moon signs.",
-      "h1": "Weekly horoscope"
+      "title": "साप्ताहिक राशीभविष्य",
+      "desc": "सर्व 12 चंद्र राशींचे या आठवड्याचे राशीभविष्य.",
+      "h1": "साप्ताहिक राशीभविष्य"
     },
-    "pickSign": "Pick your Moon sign to read the full forecast."
+    "pickSign": "संपूर्ण भविष्य वाचण्यासाठी तुमची चंद्र रास निवडा."
   },
   "sign": {
-    "breadcrumbHome": "Home",
-    "breadcrumbHub": "Horoscope",
-    "nameLetters": "Name letters",
-    "datesNote": "Traditional date range (solar sign reference). For Moon sign, a birth chart is best.",
-    "upayLabel": "Remedy",
-    "luckyNumber": "Lucky number",
-    "luckyColor": "Colour",
+    "breadcrumbHome": "मुख्यपृष्ठ",
+    "breadcrumbHub": "राशीभविष्य",
+    "nameLetters": "नावाची अक्षरे",
+    "datesNote": "पारंपरिक तारीख कालावधी (सूर्य राशी संदर्भ). चंद्र राशीसाठी जन्मकुंडली सर्वोत्तम.",
+    "upayLabel": "उपाय",
+    "luckyNumber": "शुभ अंक",
+    "luckyColor": "रंग",
     "tabs": {
-      "today": "Today",
-      "tomorrow": "Tomorrow",
-      "weekly": "Weekly",
-      "love": "Love",
-      "monthly": "Monthly"
+      "today": "आज",
+      "tomorrow": "उद्या",
+      "weekly": "साप्ताहिक",
+      "love": "प्रेम",
+      "monthly": "मासिक"
     }
   },
   "scores": {
-    "health": "Health",
-    "wealth": "Wealth",
-    "family": "Family",
-    "love": "Love",
-    "career": "Career",
-    "marriage": "Marriage"
+    "health": "आरोग्य",
+    "wealth": "धन",
+    "family": "कुटुंब",
+    "love": "प्रेम",
+    "career": "करिअर",
+    "marriage": "विवाह"
   },
   "panchang": {
-    "tithiPrefix": "Tithi (indicative)",
-    "nakshatraPrefix": "Nakshatra (indicative)",
-    "note": "Indicative lunar panchang—verify exact tithi/muhurat with a panchang or astrologer."
+    "tithiPrefix": "तिथी (अंदाजे)",
+    "nakshatraPrefix": "नक्षत्र (अंदाजे)",
+    "note": "अंदाजे चांद्र पंचांग—अचूक तिथी/मुहूर्त पंचांग किंवा ज्योतिषाकडून खात्री करून घ्या."
   },
   "calculator": {
-    "title": "What is my rashi? — Name letter & birth date | Rashifal.net",
-    "metaDescription": "Find rashi from the first letter of your name or a birth-date hint. Aries to Pisces—free rashi calculator.",
-    "h1": "How to find your sign?",
-    "intro": "Name rashi (first letter) tells which Moon sign reading to open. Date hint is a simplified solar-style cue—a full kundli gives exact Chandra rashi.",
-    "byName": "By name (naam rashi)",
-    "namePlaceholder": "e.g. Anjali, Rahul…",
-    "nameNote": "By first letter of name",
-    "byDob": "By birth date (hint)",
-    "dobNote": "Simplified solar-sign style hint",
-    "readHoroscope": "Read horoscope",
-    "letterTableTitle": "Name letters for 12 signs",
-    "dobResultNote": "Date-range hint — birth chart recommended for Moon sign"
+    "title": "माझी रास कोणती? — नावाचे अक्षर व जन्मतारीख | Rashifal.net",
+    "metaDescription": "नावाच्या पहिल्या अक्षरावरून किंवा जन्मतारखेच्या संकेतावरून रास शोधा. मेष ते मीन—मोफत रास कॅल्क्युलेटर.",
+    "h1": "तुमची रास कशी ओळखावी?",
+    "intro": "नाम राशी (पहिले अक्षर) कोणत्या चंद्र राशीचे भविष्य वाचावे हे सांगते. तारखेचा संकेत हा सूर्य राशीसारखा सोपा अंदाज आहे—अचूक चंद्र रास संपूर्ण कुंडलीतूनच कळते.",
+    "byName": "नावावरून (नाम राशी)",
+    "namePlaceholder": "उदा. अंजली, राहुल…",
+    "nameNote": "नावाच्या पहिल्या अक्षरानुसार",
+    "byDob": "जन्मतारखेवरून (संकेत)",
+    "dobNote": "सूर्य राशीसारखा सोपा संकेत",
+    "readHoroscope": "राशीभविष्य वाचा",
+    "letterTableTitle": "12 राशींची नावाक्षरे",
+    "dobResultNote": "तारीख कालावधीवरून संकेत — चंद्र राशीसाठी जन्मकुंडली पाहणे योग्य"
   },
   "guide": {
-    "indexTitle": "Jyotish guides | Rashifal.net",
-    "indexDesc": "Articles on rashifal, Moon sign and daily predictions in Hindi and English.",
-    "indexH1": "Astrology guides"
+    "indexTitle": "ज्योतिष मार्गदर्शक | Rashifal.net",
+    "indexDesc": "राशीभविष्य, चंद्र रास आणि दैनिक भविष्य यांवरील लेख हिंदी आणि इंग्रजीत.",
+    "indexH1": "ज्योतिष मार्गदर्शक"
   },
   "signs": {
     "mesh": {
       "name": "मेष",
-      "dates": "21 Mar – 19 Apr"
+      "dates": "21 मार्च – 19 एप्रिल"
     },
     "vrishabh": {
       "name": "वृषभ",
-      "dates": "20 Apr – 20 May"
+      "dates": "20 एप्रिल – 20 मे"
     },
     "mithun": {
       "name": "मिथुन",
-      "dates": "21 May – 20 Jun"
+      "dates": "21 मे – 20 जून"
     },
     "kark": {
       "name": "कर्क",
-      "dates": "21 Jun – 22 Jul"
+      "dates": "21 जून – 22 जुलै"
     },
     "singh": {
       "name": "सिंह",
-      "dates": "23 Jul – 22 Aug"
+      "dates": "23 जुलै – 22 ऑगस्ट"
     },
     "kanya": {
       "name": "कन्या",
-      "dates": "23 Aug – 22 Sep"
+      "dates": "23 ऑगस्ट – 22 सप्टेंबर"
     },
     "tula": {
       "name": "तुळा",
-      "dates": "23 Sep – 22 Oct"
+      "dates": "23 सप्टेंबर – 22 ऑक्टोबर"
     },
     "vrishchik": {
       "name": "वृश्चिक",
-      "dates": "23 Oct – 21 Nov"
+      "dates": "23 ऑक्टोबर – 21 नोव्हेंबर"
     },
     "dhanu": {
       "name": "धनु",
-      "dates": "22 Nov – 21 Dec"
+      "dates": "22 नोव्हेंबर – 21 डिसेंबर"
     },
     "makar": {
       "name": "मकर",
-      "dates": "22 Dec – 19 Jan"
+      "dates": "22 डिसेंबर – 19 जानेवारी"
     },
     "kumbh": {
       "name": "कुंभ",
-      "dates": "20 Jan – 18 Feb"
+      "dates": "20 जानेवारी – 18 फेब्रुवारी"
     },
     "meen": {
       "name": "मीन",
-      "dates": "19 Feb – 20 Mar"
+      "dates": "19 फेब्रुवारी – 20 मार्च"
     }
   },
   "meta": {
-    "signRashiSuffix": "rashi",
+    "signRashiSuffix": "राशीभविष्य",
     "metaDescriptionPeriod": {
-      "daily": "Today's",
-      "tomorrow": "Tomorrow's",
-      "weekly": "Weekly",
-      "love": "Love",
-      "monthly": "Monthly"
+      "daily": "आजचे",
+      "tomorrow": "उद्याचे",
+      "weekly": "साप्ताहिक",
+      "love": "प्रेम",
+      "monthly": "मासिक"
     },
-    "metaDescriptionTail": "— health, wealth, career, love & remedies. Read free on rashifal.net."
+    "metaDescriptionTail": "— आरोग्य, धन, करिअर, प्रेम आणि उपाय. rashifal.net वर मोफत वाचा."
   }
 }

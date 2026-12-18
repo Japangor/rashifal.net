@@ -6,6 +6,7 @@ import { aiChat, aiHealth, aiRashifal, type ChatMessage } from "../lib/ai/api";
 import { SIGNS, type SignId } from "../lib/signs";
 import { INDIAN_CITIES } from "../lib/kundli/cities";
 import { computeKundli, GRAHA_LABEL } from "../lib/kundli/chart";
+import { usesHindiUi } from "../i18n/catalog";
 
 const PERSONAS = [
   { id: "guru", labelEn: "Guru", labelHi: "गुरु" },
@@ -15,7 +16,7 @@ const PERSONAS = [
 
 export function AstroChatPage() {
   const { path, locale, canonicalBase } = useI18n();
-  const hi = locale !== "en";
+  const hi = usesHindiUi(locale);
   const [persona, setPersona] = useState<(typeof PERSONAS)[number]["id"]>("guru");
   const [signId, setSignId] = useState<SignId>("mesh");
   const [messages, setMessages] = useState<ChatMessage[]>([]);

@@ -1,199 +1,141 @@
 {
-  "lang": {
-    "siteLanguage": "اردو"
-  },
+  "lang": { "siteLanguage": "اردو" },
   "nav": {
-    "home": "Home",
-    "today": "Today's horoscope",
-    "tomorrow": "Tomorrow",
-    "weekly": "Weekly",
-    "findRashi": "Find your sign",
-    "guides": "Guides"
+    "home": "صفحۂ اول",
+    "today": "آج کا زائچہ",
+    "tomorrow": "کل",
+    "weekly": "ہفتہ وار",
+    "findRashi": "اپنا برج جانیے",
+    "kundli": "کنڈلی",
+    "tools": "ٹولز",
+    "aiJyotish": "AI نجومی",
+    "panchang": "پنچانگ",
+    "guides": "رہنما مضامین",
+    "apps": "ایپس"
   },
-  "footer": "Horoscopes are for general guidance—read by Moon sign (Chandra Rashi). For a personal chart, consult a jyotish.",
+  "footer": "زائچہ صرف عمومی رہنمائی کے لیے ہے—اسے قمری برج (چندر راشی) کے مطابق پڑھیں۔ ذاتی زائچۂ پیدائش کے لیے کسی ماہرِ نجوم سے مشورہ کریں۔",
   "home": {
-    "title": "Today's horoscope 2026 — 12 Moon signs | Rashifal.net",
-    "metaDescription": "Free horoscopes in English: daily, tomorrow, weekly, monthly and love. Pick your Moon sign from Aries to Pisces. Find sign by name letter.",
-    "h1": "اردو — Today's horoscope by Moon sign",
-    "intro": "In Indian astrology, daily predictions are traditionally read for your Moon sign. Choose your rashi or use the first letter of your name.",
-    "pickSign": "Choose your sign",
-    "siteJsonLd": "Daily, weekly and love horoscopes for 12 Moon signs in English and Indian languages.",
-    "quickToday": "Today",
-    "quickTomorrow": "Tomorrow",
-    "quickWeekly": "Weekly",
-    "quickNameRashi": "Sign by name",
-    "featuresTitle": "What you get on Rashifal.net",
+    "title": "آج کا زائچہ 2026 — 12 قمری بروج | Rashifal.net",
+    "metaDescription": "اردو میں مفت زائچہ: آج، کل، ہفتہ وار، ماہانہ اور محبت۔ حمل سے حوت تک اپنا قمری برج چنیں۔ نام کے پہلے حرف سے برج معلوم کریں۔",
+    "h1": "قمری برج کے مطابق آج کا زائچہ",
+    "intro": "ہندوستانی علمِ نجوم میں روزانہ کی پیش گوئی روایتی طور پر قمری برج سے پڑھی جاتی ہے۔ اپنا برج منتخب کریں یا اپنے نام کا پہلا حرف استعمال کریں۔",
+    "pickSign": "اپنا برج منتخب کریں",
+    "siteJsonLd": "12 قمری بروج کے لیے روزانہ، ہفتہ وار اور محبت کا زائچہ—اردو، انگریزی اور دیگر ہندوستانی زبانوں میں۔",
+    "quickToday": "آج",
+    "quickTomorrow": "کل",
+    "quickWeekly": "ہفتہ وار",
+    "quickNameRashi": "نام سے برج",
+    "toolOpen": "کھولیں",
+    "toolAiHint": "مقامی Ollama سے گفتگو—چاہیں تو زائچۂ پیدائش کے حوالے کے ساتھ۔",
+    "toolKundliHint": "پیدائش کی تفصیلات سے مفت طالع کا زائچہ—آپ کے براؤزر ہی میں۔",
+    "toolTodayHint": "تمام 12 بروج کا آج کا زائچہ۔",
+    "toolNameHint": "نام کے حروف یا تاریخِ پیدائش سے اپنا برج تلاش کریں۔",
+    "liveBadge": "آج تازہ کیا گیا",
+    "heroKundli": "کنڈلی بنائیں",
+    "explorerHint": "کوئی برج چنیں — نیچے خلاصہ اور اسکور فوراً بدل جائیں گے",
+    "readFull": "مکمل زائچہ →",
+    "featuresTitle": "Rashifal.net پر آپ کو کیا ملتا ہے",
     "features": [
-      {
-        "title": "12 Moon signs",
-        "desc": "Aries (Mesh) through Pisces (Meen)—Chandra rashi focused, not Western sun sign only."
-      },
-      {
-        "title": "Today, tomorrow, weekly",
-        "desc": "Hub pages plus per-sign readings with scores, remedy (upay), lucky number and colour."
-      },
-      {
-        "title": "Love & monthly",
-        "desc": "Dedicated love rashifal and monthly view for every sign."
-      },
-      {
-        "title": "Panchang strip",
-        "desc": "Indicative tithi and nakshatra for the day (confirm muhurat with a full panchang)."
-      },
-      {
-        "title": "Rashi finder",
-        "desc": "Guess Moon sign from naam akshar (first letter) or a simplified DOB hint."
-      },
-      {
-        "title": "30+ languages",
-        "desc": "اردو, English, Hindi and scheduled Indian languages—switch anytime from the header."
-      }
+      { "title": "12 قمری بروج", "desc": "حمل سے حوت تک—قمری برج (چندر راشی) پر مرکوز، صرف مغربی شمسی برج نہیں۔" },
+      { "title": "آج، کل، ہفتہ وار", "desc": "مرکزی صفحات کے ساتھ ہر برج کا تفصیلی زائچہ—اسکور، تدبیر، مبارک عدد اور مبارک رنگ سمیت۔" },
+      { "title": "محبت اور ماہانہ", "desc": "ہر برج کے لیے الگ محبت کا زائچہ اور ماہانہ جائزہ۔" },
+      { "title": "پنچانگ پٹی", "desc": "دن کی تتھی اور نکشتر کا تخمینی بیان (مہورت کے لیے مکمل پنچانگ ضرور دیکھیں)۔" },
+      { "title": "برج معلوم کریں", "desc": "نام کے پہلے حرف یا تاریخِ پیدائش کے سادہ اشارے سے قمری برج کا اندازہ۔" },
+      { "title": "30+ زبانیں", "desc": "انگریزی، ہندی اور ہندوستان کی آئینی زبانیں—ہیڈر سے جب چاہیں بدلیں۔" },
+      { "title": "کنڈلی ساز", "desc": "لاہری سائیڈریل طریقے پر طالع، قمری برج، نکشتر اور شمالی ہندوستانی خاکہ—براؤزر میں مفت۔" },
+      { "title": "بروج کی کہانیاں", "desc": "ہر برج کے لیے روزانہ ایک اساطیری کہانی اور 8 زبانوں میں تاریخ وار زائچے کے صفحات—مقررہ وقت پر خودکار تازہ کاری۔" }
     ],
-    "faqTitle": "Frequently asked questions",
+    "faqTitle": "اکثر پوچھے جانے والے سوالات",
     "faq": [
-      {
-        "q": "Should I read by name sign or birth Moon sign?",
-        "a": "Experts recommend daily predictions for your birth Moon sign. Without a kundli, choosing by the first letter of your name is a common practice."
-      },
-      {
-        "q": "Moon sign or sun sign?",
-        "a": "Rashifal.net focuses on Chandra rashi. Western sun signs are different—read accordingly."
-      },
-      {
-        "q": "How is the daily horoscope calculated?",
-        "a": "Classical jyotish uses transits, panchang and planetary positions. Here we offer educational seeded text; precise predictions need a birth chart."
-      },
-      {
-        "q": "Is the horoscope 100% accurate?",
-        "a": "Sign-based readings are general guidance. Personal dasha and birth time change outcomes."
-      }
+      { "q": "زائچہ نام کے برج سے پڑھیں یا پیدائشی قمری برج سے؟", "a": "ماہرین روزانہ کی پیش گوئی پیدائشی قمری برج سے پڑھنے کا مشورہ دیتے ہیں۔ اگر کنڈلی موجود نہ ہو تو نام کے پہلے حرف سے برج چننا ایک عام طریقہ ہے۔" },
+      { "q": "قمری برج یا شمسی برج؟", "a": "Rashifal.net قمری برج (چندر راشی) پر مرکوز ہے۔ مغربی شمسی برج اس سے مختلف ہوتے ہیں—اسی لحاظ سے پڑھیں۔" },
+      { "q": "روزانہ زائچے کا حساب کیسے ہوتا ہے؟", "a": "روایتی علمِ نجوم میں سیاروں کی گردش، پنچانگ اور سیاروں کے مقامات دیکھے جاتے ہیں۔ یہاں تعلیمی نوعیت کا عمومی متن دیا جاتا ہے؛ درست پیش گوئی کے لیے زائچۂ پیدائش ضروری ہے۔" },
+      { "q": "کیا زائچہ 100% درست ہوتا ہے؟", "a": "برج پر مبنی زائچہ عمومی رہنمائی ہے۔ ذاتی دشا اور وقتِ پیدائش سے نتائج بدل سکتے ہیں۔" }
     ]
   },
   "hub": {
     "aaj": {
-      "title": "Today's horoscope — all 12 signs | Rashifal.net",
-      "desc": "Today's horoscope from Aries to Pisces—health, wealth, love, career and remedies.",
-      "h1": "Today's horoscope — 12 signs"
+      "title": "آج کا زائچہ — تمام 12 بروج | Rashifal.net",
+      "desc": "حمل سے حوت تک آج کا زائچہ—صحت، دولت، محبت، کیریئر اور تدابیر۔",
+      "h1": "آج کا زائچہ — 12 بروج"
     },
     "kal": {
-      "title": "Tomorrow's horoscope — how will tomorrow be?",
-      "desc": "Tomorrow's horoscope for all Moon signs.",
-      "h1": "Tomorrow's horoscope"
+      "title": "کل کا زائچہ — کل کا دن کیسا رہے گا؟",
+      "desc": "تمام قمری بروج کے لیے کل کا زائچہ۔",
+      "h1": "کل کا زائچہ"
     },
     "saptahik": {
-      "title": "Weekly horoscope",
-      "desc": "This week's horoscope for all 12 Moon signs.",
-      "h1": "Weekly horoscope"
+      "title": "ہفتہ وار زائچہ",
+      "desc": "تمام 12 قمری بروج کے لیے اس ہفتے کا زائچہ۔",
+      "h1": "ہفتہ وار زائچہ"
     },
-    "pickSign": "Pick your Moon sign to read the full forecast."
+    "pickSign": "مکمل پیش گوئی پڑھنے کے لیے اپنا قمری برج منتخب کریں۔"
   },
   "sign": {
-    "breadcrumbHome": "Home",
-    "breadcrumbHub": "Horoscope",
-    "nameLetters": "Name letters",
-    "datesNote": "Traditional date range (solar sign reference). For Moon sign, a birth chart is best.",
-    "upayLabel": "Remedy",
-    "luckyNumber": "Lucky number",
-    "luckyColor": "Colour",
-    "tabs": {
-      "today": "Today",
-      "tomorrow": "Tomorrow",
-      "weekly": "Weekly",
-      "love": "Love",
-      "monthly": "Monthly"
-    }
+    "breadcrumbHome": "صفحۂ اول",
+    "breadcrumbHub": "زائچہ",
+    "nameLetters": "نام کے حروف",
+    "datesNote": "روایتی تاریخیں (شمسی برج کے حوالے سے)۔ قمری برج کے لیے زائچۂ پیدائش بہترین ہے۔",
+    "upayLabel": "تدبیر",
+    "luckyNumber": "مبارک عدد",
+    "luckyColor": "رنگ",
+    "tabs": { "today": "آج", "tomorrow": "کل", "weekly": "ہفتہ وار", "love": "محبت", "monthly": "ماہانہ" }
   },
   "scores": {
-    "health": "Health",
-    "wealth": "Wealth",
-    "family": "Family",
-    "love": "Love",
-    "career": "Career",
-    "marriage": "Marriage"
+    "health": "صحت",
+    "wealth": "دولت",
+    "family": "خاندان",
+    "love": "محبت",
+    "career": "کیریئر",
+    "marriage": "ازدواجی زندگی"
   },
   "panchang": {
-    "tithiPrefix": "Tithi (indicative)",
-    "nakshatraPrefix": "Nakshatra (indicative)",
-    "note": "Indicative lunar panchang—verify exact tithi/muhurat with a panchang or astrologer."
+    "tithiPrefix": "تتھی (تخمینی)",
+    "nakshatraPrefix": "نکشتر (تخمینی)",
+    "note": "تخمینی قمری پنچانگ—درست تتھی/مہورت کے لیے پنچانگ یا ماہرِ نجوم سے تصدیق کریں۔"
   },
   "calculator": {
-    "title": "What is my rashi? — Name letter & birth date | Rashifal.net",
-    "metaDescription": "Find rashi from the first letter of your name or a birth-date hint. Aries to Pisces—free rashi calculator.",
-    "h1": "How to find your sign?",
-    "intro": "Name rashi (first letter) tells which Moon sign reading to open. Date hint is a simplified solar-style cue—a full kundli gives exact Chandra rashi.",
-    "byName": "By name (naam rashi)",
-    "namePlaceholder": "e.g. Anjali, Rahul…",
-    "nameNote": "By first letter of name",
-    "byDob": "By birth date (hint)",
-    "dobNote": "Simplified solar-sign style hint",
-    "readHoroscope": "Read horoscope",
-    "letterTableTitle": "Name letters for 12 signs",
-    "dobResultNote": "Date-range hint — birth chart recommended for Moon sign"
+    "title": "میرا برج کیا ہے؟ — نام کا حرف اور تاریخِ پیدائش | Rashifal.net",
+    "metaDescription": "نام کے پہلے حرف یا تاریخِ پیدائش کے اشارے سے اپنا برج جانیں۔ حمل سے حوت تک—مفت برج کیلکولیٹر۔",
+    "h1": "اپنا برج کیسے معلوم کریں؟",
+    "intro": "نام کا برج (پہلا حرف) بتاتا ہے کہ کس قمری برج کا زائچہ پڑھنا ہے۔ تاریخ والا اشارہ شمسی برج جیسا سادہ اندازہ ہے—درست قمری برج مکمل کنڈلی ہی سے معلوم ہوتا ہے۔",
+    "byName": "نام سے (نام کا برج)",
+    "namePlaceholder": "مثلاً انجلی، راہل…",
+    "nameNote": "نام کے پہلے حرف کے مطابق",
+    "byDob": "تاریخِ پیدائش سے (اشارہ)",
+    "dobNote": "شمسی برج جیسا سادہ اشارہ",
+    "readHoroscope": "زائچہ پڑھیں",
+    "letterTableTitle": "12 بروج کے نام کے حروف",
+    "dobResultNote": "تاریخوں پر مبنی اشارہ — قمری برج کے لیے زائچۂ پیدائش تجویز کیا جاتا ہے"
   },
   "guide": {
-    "indexTitle": "Jyotish guides | Rashifal.net",
-    "indexDesc": "Articles on rashifal, Moon sign and daily predictions in Hindi and English.",
-    "indexH1": "Astrology guides"
+    "indexTitle": "علمِ نجوم رہنما | Rashifal.net",
+    "indexDesc": "زائچہ، قمری برج اور روزانہ پیش گوئی پر ہندی اور انگریزی میں مضامین۔",
+    "indexH1": "علمِ نجوم کے رہنما مضامین"
   },
   "signs": {
-    "mesh": {
-      "name": "حمل",
-      "dates": "21 Mar – 19 Apr"
-    },
-    "vrishabh": {
-      "name": "ثور",
-      "dates": "20 Apr – 20 May"
-    },
-    "mithun": {
-      "name": "جوزا",
-      "dates": "21 May – 20 Jun"
-    },
-    "kark": {
-      "name": "سرطان",
-      "dates": "21 Jun – 22 Jul"
-    },
-    "singh": {
-      "name": "اسد",
-      "dates": "23 Jul – 22 Aug"
-    },
-    "kanya": {
-      "name": "سنبلہ",
-      "dates": "23 Aug – 22 Sep"
-    },
-    "tula": {
-      "name": "میزان",
-      "dates": "23 Sep – 22 Oct"
-    },
-    "vrishchik": {
-      "name": "عقرب",
-      "dates": "23 Oct – 21 Nov"
-    },
-    "dhanu": {
-      "name": "قوس",
-      "dates": "22 Nov – 21 Dec"
-    },
-    "makar": {
-      "name": "جدی",
-      "dates": "22 Dec – 19 Jan"
-    },
-    "kumbh": {
-      "name": "دلو",
-      "dates": "20 Jan – 18 Feb"
-    },
-    "meen": {
-      "name": "حوت",
-      "dates": "19 Feb – 20 Mar"
-    }
+    "mesh": { "name": "حمل", "dates": "21 مارچ – 19 اپریل" },
+    "vrishabh": { "name": "ثور", "dates": "20 اپریل – 20 مئی" },
+    "mithun": { "name": "جوزا", "dates": "21 مئی – 20 جون" },
+    "kark": { "name": "سرطان", "dates": "21 جون – 22 جولائی" },
+    "singh": { "name": "اسد", "dates": "23 جولائی – 22 اگست" },
+    "kanya": { "name": "سنبلہ", "dates": "23 اگست – 22 ستمبر" },
+    "tula": { "name": "میزان", "dates": "23 ستمبر – 22 اکتوبر" },
+    "vrishchik": { "name": "عقرب", "dates": "23 اکتوبر – 21 نومبر" },
+    "dhanu": { "name": "قوس", "dates": "22 نومبر – 21 دسمبر" },
+    "makar": { "name": "جدی", "dates": "22 دسمبر – 19 جنوری" },
+    "kumbh": { "name": "دلو", "dates": "20 جنوری – 18 فروری" },
+    "meen": { "name": "حوت", "dates": "19 فروری – 20 مارچ" }
   },
   "meta": {
-    "signRashiSuffix": "rashi",
+    "signRashiSuffix": "برج",
     "metaDescriptionPeriod": {
-      "daily": "Today's",
-      "tomorrow": "Tomorrow's",
-      "weekly": "Weekly",
-      "love": "Love",
-      "monthly": "Monthly"
+      "daily": "آج کا زائچہ:",
+      "tomorrow": "کل کا زائچہ:",
+      "weekly": "ہفتہ وار زائچہ:",
+      "love": "محبت کا زائچہ:",
+      "monthly": "ماہانہ زائچہ:"
     },
-    "metaDescriptionTail": "— health, wealth, career, love & remedies. Read free on rashifal.net."
+    "metaDescriptionTail": "— صحت، دولت، کیریئر، محبت اور تدابیر۔ rashifal.net پر مفت پڑھیں۔"
   }
 }

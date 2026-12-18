@@ -42,6 +42,19 @@ async function loadLocaleBundles(locale: LocaleCode): Promise<{ messages: AppMes
   return { messages: m.default, horoscope: h.default };
 }
 
+type LocaleBundles = { messages: AppMessages; horoscope: HoroscopePack };
+const bundleCache = new Map<LocaleCode, LocaleBundles>();
+
+/** Load a locale once and keep it, so a server render (or a later visit) has it synchronously. */
+export async function preloadLocale(locale: LocaleCode): Promise<void> {
+  if (bundleCache.has(locale)) return;
+  bundleCache.set(locale, await loadLocaleBundles(locale));
+}
+
+export function localeFromPathname(pathname: string): LocaleCode {
+  return effectiveLocaleFromPath(pathname.split("/")[1]);
+}
+
 function effectiveLocaleFromPath(pathLocale: string | undefined): LocaleCode {
   if (pathLocale && isLocaleCode(pathLocale) && pathLocale !== DEFAULT_LOCALE) return pathLocale;
   return DEFAULT_LOCALE;
@@ -51,17 +64,26 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const { locale: pathLocale } = useParams<{ locale?: string }>();
   const locale = effectiveLocaleFromPath(pathLocale);
   const meta = localeMeta(locale)!;
-  const [messages, setMessages] = useState<AppMessages | null>(null);
-  const [horoscope, setHoroscope] = useState<HoroscopePack | null>(null);
-  const [ready, setReady] = useState(false);
+  const cached = bundleCache.get(locale);
+  const [messages, setMessages] = useState<AppMessages | null>(cached?.messages ?? null);
+  const [horoscope, setHoroscope] = useState<HoroscopePack | null>(cached?.horoscope ?? null);
+  const [ready, setReady] = useState(Boolean(cached));
 
   useEffect(() => {
     let cancelled = false;
+    const hit = bundleCache.get(locale);
+    if (hit) {
+      setMessages(hit.messages);
+      setHoroscope(hit.horoscope);
+      setReady(true);
+      return;
+    }
     setReady(false);
-    loadLocaleBundles(locale).then(({ messages: m, horoscope: h }) => {
+    loadLocaleBundles(locale).then((b) => {
       if (cancelled) return;
-      setMessages(m);
-      setHoroscope(h);
+      bundleCache.set(locale, b);
+      setMessages(b.messages);
+      setHoroscope(b.horoscope);
       setReady(true);
     });
     return () => {

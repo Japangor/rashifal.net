@@ -5,6 +5,7 @@ import { KundliChart } from "../components/KundliChart";
 import { useI18n } from "../i18n/context";
 import { INDIAN_CITIES } from "../lib/kundli/cities";
 import { computeKundli } from "../lib/kundli/chart";
+import { usesHindiUi } from "../i18n/catalog";
 
 const VEDIC_NOTES = {
   hi: [
@@ -23,7 +24,7 @@ const VEDIC_NOTES = {
 
 export function KundliPage() {
   const { path, canonicalBase, locale, messages } = useI18n();
-  const useEn = locale === "en";
+  const useEn = !usesHindiUi(locale);
   const [name, setName] = useState("");
   const [date, setDate] = useState("1995-08-15");
   const [time, setTime] = useState("10:30");

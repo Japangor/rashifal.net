@@ -1,10 +1,11 @@
 import { Helmet } from "react-helmet-async";
 import { VedToolCard } from "../components/ved/VedToolCard";
 import { useI18n } from "../i18n/context";
+import { usesHindiUi } from "../i18n/catalog";
 
 export function ToolsHubPage() {
   const { path, locale, canonicalBase, messages } = useI18n();
-  const hi = locale !== "en";
+  const hi = usesHindiUi(locale);
 
   const title = hi ? "ज्योतिष टूल्स — कुंडली, AI, पंचांग | Rashifal.net" : "Vedic tools — kundli, AI, panchang | Rashifal.net";
   const h1 = hi ? "ज्योतिष टूल बॉक्स" : "Astrology toolbox";
