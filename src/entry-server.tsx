@@ -9,6 +9,8 @@ import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
 import App from "./App";
 import { localeFromPathname, preloadLocale } from "./i18n/context";
 
+export { isKnownPath } from "./lib/knownPath";
+
 export type RenderResult = {
   html: string;
   head: string;

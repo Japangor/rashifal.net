@@ -35,9 +35,10 @@ const MIMES = {
 // different canonical"). Falls back to the plain shell if the bundle is missing or throws.
 const SSR_ENTRY = path.join(appRoot, "dist-ssr", "entry-server.js");
 let ssrRender = null;
+let isKnownPath = () => true;
 if (fs.existsSync(SSR_ENTRY)) {
   try {
-    ssrRender = (await import(SSR_ENTRY)).render;
+    ({ render: ssrRender, isKnownPath } = await import(SSR_ENTRY));
   } catch (e) {
     console.error("ssr: bundle failed to load:", e instanceof Error ? e.message : e);
   }
@@ -85,7 +86,12 @@ function send(res, status, body, headers = {}) {
 }
 
 function resolveStatic(urlPath) {
-  const raw = decodeURIComponent(urlPath.split("?")[0] || "/");
+  let raw;
+  try {
+    raw = decodeURIComponent(urlPath.split("?")[0] || "/");
+  } catch {
+    return null;
+  }
   const rel = raw === "/" ? "/index.html" : raw;
   const resolved = path.normalize(path.join(STATIC, rel));
   if (!resolved.startsWith(STATIC)) return null;
@@ -123,13 +129,14 @@ function tryStatic(urlPath, res) {
     return true;
   }
 
+  // Only real pages fall back to the app shell. Missing files and made-up addresses are 404.
   const spa = path.join(STATIC, "index.html");
-  if (fs.existsSync(spa)) {
+  if (!path.extname(urlPath) && !/^\/(api|astro)\//.test(urlPath) && isKnownPath(urlPath) && fs.existsSync(spa)) {
     sendFile(res, spa, 0);
     return true;
   }
 
-  send(res, 404, "Not found");
+  send(res, 404, "Not found", { "Content-Type": "text/plain; charset=utf-8" });
   return true;
 }
 
@@ -258,9 +265,6 @@ const server = http.createServer(async (req, res) => {
   if (req.method !== "GET" && req.method !== "HEAD") {
     return send(res, 405, "Method not allowed");
   }
-  if (req.method === "HEAD") {
-    return send(res, 200, "");
-  }
 
   // Hindi is the default locale and lives at "/": /hi/x is the same page as /x.
   if (url.pathname === "/hi" || url.pathname.startsWith("/hi/")) {
@@ -271,9 +275,13 @@ const server = http.createServer(async (req, res) => {
   const ext = path.extname(url.pathname);
   if (!ext && !url.pathname.startsWith("/api/") && !url.pathname.startsWith("/astro/")) {
     try {
-      const html = await renderPage(url.pathname);
+      const known = isKnownPath(url.pathname);
+      // All made-up addresses share one cached page per language, so they cannot fill the cache.
+      const lang = url.pathname.match(/^\/([a-z]{2,3})(?=\/|$)/)?.[1];
+      const missing = lang && isKnownPath(`/${lang}`) && lang !== "apps" ? `/${lang}/not-found` : "/not-found";
+      const html = await renderPage(known ? url.pathname : missing);
       if (html) {
-        return send(res, 200, html, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" });
+        return send(res, known ? 200 : 404, html, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" });
       }
     } catch (e) {
       console.error("ssr:", url.pathname, e instanceof Error ? e.message : e);

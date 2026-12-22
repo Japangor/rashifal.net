@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import { GoogleAnalytics } from "./components/GoogleAnalytics";
 import { Layout } from "./components/Layout";
 import { DefaultLocaleOutlet, LocaleOutlet } from "./components/LocaleOutlet";
@@ -16,6 +16,10 @@ import { AstroChatPage } from "./pages/AstroChatPage";
 import { PanchangNowPage } from "./pages/PanchangNowPage";
 import { ToolsHubPage } from "./pages/ToolsHubPage";
 import { MatchPage } from "./pages/MatchPage";
+import { NotFoundPage } from "./pages/NotFoundPage";
+import { DEFAULT_LOCALE } from "./i18n/catalog";
+import { localeFromPathname } from "./i18n/context";
+import { isKnownPath } from "./lib/knownPath";
 
 function localizedRoutes() {
   return (
@@ -47,6 +51,19 @@ function localizedRoutes() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  if (!isKnownPath(pathname)) {
+    const isDefault = localeFromPathname(pathname) === DEFAULT_LOCALE;
+    return (
+      <Routes>
+        <Route path={isDefault ? undefined : ":locale"} element={isDefault ? <DefaultLocaleOutlet /> : <LocaleOutlet />}>
+          <Route element={<Layout />}>
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Route>
+      </Routes>
+    );
+  }
   return (
     <>
       <GoogleAnalytics />
