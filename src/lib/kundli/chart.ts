@@ -89,7 +89,7 @@ function ascendantTropical(time: Astronomy.AstroTime, observer: Astronomy.Observ
   const gstHours = Astronomy.SiderealTime(time);
   const lst = ((gstHours + observer.longitude / 15) % 24 + 24) % 24;
   const ramc = lst * 15 * (Math.PI / 180);
-  const ob = (23.439291 - 0.0130042 * (time.tt / 365.2422 - 2000)) * (Math.PI / 180);
+  const ob = (23.439291 - 0.0130042 * (time.tt / 36525)) * (Math.PI / 180);
   const lat = observer.latitude * (Math.PI / 180);
   const ascRad = Math.atan2(Math.cos(ramc), -(Math.sin(ramc) * Math.cos(ob) + Math.tan(lat) * Math.sin(ob)));
   let asc = ascRad * (180 / Math.PI);
@@ -134,7 +134,7 @@ export function computeKundli(dateStr: string, timeStr: string, place: BirthPlac
   const rahuTrop = meanLunarNodeLongitude(time);
   const rahuSid = siderealLongitude(rahuTrop, ayan);
   push("rahu", rahuSid);
-  push("ketu", siderealLongitude(rahuSid + 180, ayan));
+  push("ketu", (rahuSid + 180) % 360);
   push("lagna", ascSid);
 
   const moon = planets.find((p) => p.graha === "chandra")!;
