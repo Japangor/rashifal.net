@@ -23,29 +23,21 @@ export function KundliChart({ chart }: Props) {
     byHouse.get(houseIdx)!.push({ graha: p.graha, abbr: label.abbr });
   }
 
+  // Standard North Indian layout: house 1 is the top centre diamond, and houses run anticlockwise.
   const housePositions = [
-    { x: 50, y: 8 },
-    { x: 82, y: 22 },
-    { x: 92, y: 50 },
-    { x: 82, y: 78 },
-    { x: 50, y: 92 },
-    { x: 18, y: 78 },
-    { x: 8, y: 50 },
-    { x: 18, y: 22 },
-    { x: 28, y: 36 },
-    { x: 72, y: 36 },
-    { x: 72, y: 64 },
-    { x: 28, y: 64 },
+    { x: 50, y: 25 }, { x: 26, y: 10 }, { x: 11, y: 24 }, { x: 26, y: 48 },
+    { x: 11, y: 72 }, { x: 26, y: 88 }, { x: 50, y: 72 }, { x: 74, y: 88 },
+    { x: 89, y: 72 }, { x: 74, y: 48 }, { x: 89, y: 24 }, { x: 74, y: 10 },
   ];
+  const rows = (abbrs: string[]) => [0, 3, 6].map((n) => abbrs.slice(n, n + 3).join(" ")).filter(Boolean);
 
   return (
     <div className="space-y-4">
       <div className="rounded-2xl border border-saffron/30 bg-cosmos-card p-4">
         <svg viewBox="0 0 100 100" className="w-full max-w-md mx-auto" role="img" aria-label="North Indian kundli chart">
-          <polygon points="50,2 98,50 50,98 2,50" fill="none" stroke="#7cf7d455" strokeWidth="0.4" />
-          <polygon points="50,2 2,50 50,98 98,50" fill="none" stroke="#7cf7d433" strokeWidth="0.3" />
-          <line x1="2" y1="50" x2="98" y2="50" stroke="#ffffff15" strokeWidth="0.25" />
-          <line x1="50" y1="2" x2="50" y2="98" stroke="#ffffff15" strokeWidth="0.25" />
+          <rect x="2" y="2" width="96" height="96" fill="none" stroke="#7cf7d455" strokeWidth="0.4" />
+          <polygon points="50,2 2,50 50,98 98,50" fill="none" stroke="#7cf7d455" strokeWidth="0.4" />
+          <path d="M2 2 98 98M98 2 2 98" fill="none" stroke="#7cf7d455" strokeWidth="0.4" />
           {housePositions.map((pos, h) => {
             const signId = chart.houses[h];
             const signName = messages.signs[signId].name;
@@ -53,11 +45,13 @@ export function KundliChart({ chart }: Props) {
             return (
               <g key={h}>
                 <text x={pos.x} y={pos.y} textAnchor="middle" fontSize="3.2" fill="#fbbf24" fontWeight="600">
-                  {signName.slice(0, 4)}
+                  {signName}
                 </text>
-                <text x={pos.x} y={pos.y + 4} textAnchor="middle" fontSize="2.6" fill="#e7e5e4">
-                  {grahas.map((g) => g.abbr).join(" ")}
-                </text>
+                {rows(grahas.map((g) => g.abbr)).map((line, n) => (
+                  <text key={n} x={pos.x} y={pos.y + 4 + n * 3.4} textAnchor="middle" fontSize="3" fill="#e7e5e4">
+                    {line}
+                  </text>
+                ))}
               </g>
             );
           })}
