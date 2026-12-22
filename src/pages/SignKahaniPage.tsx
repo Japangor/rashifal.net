@@ -2,7 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useI18n } from "../i18n/context";
-import { loadDailyContent, todayIso, type DailyAstroContent } from "../lib/dailyContent";
+import { loadDailyContent, peekDailyContent, todayIso, type DailyAstroContent } from "../lib/dailyContent";
 import { signById } from "../lib/signs";
 import { usesHindiUi } from "../i18n/catalog";
 
@@ -10,8 +10,10 @@ export function SignKahaniPage() {
   const { signId = "" } = useParams();
   const sign = signById(signId);
   const { path, canonicalBase, locale, messages } = useI18n();
-  const [content, setContent] = useState<DailyAstroContent | null>(null);
   const date = todayIso();
+  const [content, setContent] = useState<DailyAstroContent | null>(() =>
+    sign ? peekDailyContent(date, locale, sign.id) : null
+  );
 
   useEffect(() => {
     if (!sign) return;
@@ -24,7 +26,7 @@ export function SignKahaniPage() {
   return (
     <>
       <Helmet>
-        <title>{content?.metaTitle ?? `${signName} राशि कथा | Rashifal.net`}</title>
+        <title>{content?.metaTitle ?? `${signName} ${usesHindiUi(locale) ? "राशि कथा" : "story"} | Rashifal.net`}</title>
         <meta name="description" content={content?.kahaniBody?.slice(0, 155) ?? ""} />
         <link rel="canonical" href={`${canonicalBase}/rashifal/${sign.id}/kahani`} />
       </Helmet>

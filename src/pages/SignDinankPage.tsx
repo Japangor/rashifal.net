@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { HoroscopeCard } from "../components/HoroscopeCard";
 import { useI18n } from "../i18n/context";
-import { loadDailyContent, type DailyAstroContent } from "../lib/dailyContent";
+import { loadDailyContent, peekDailyContent, type DailyAstroContent } from "../lib/dailyContent";
 import { generateReading } from "../lib/horoscopeEngine";
 import { signById } from "../lib/signs";
 
@@ -13,7 +13,9 @@ export function SignDinankPage() {
   const { signId = "", date = "" } = useParams();
   const sign = signById(signId);
   const { messages, horoscope, meta, path, canonicalBase, locale } = useI18n();
-  const [extra, setExtra] = useState<DailyAstroContent | null>(null);
+  const [extra, setExtra] = useState<DailyAstroContent | null>(() =>
+    sign && ISO.test(date) ? peekDailyContent(date, locale, sign.id) : null
+  );
 
   const validDate = ISO.test(date) ? date : null;
 

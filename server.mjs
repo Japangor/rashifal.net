@@ -182,7 +182,16 @@ async function runCronRefresh() {
 
 const server = http.createServer(async (req, res) => {
   /* handleApi may await Ollama */
-  const host = req.headers.host || "localhost";
+  const host = String(req.headers["x-forwarded-host"] || req.headers.host || "localhost")
+    .split(",")[0]
+    .trim()
+    .split(":")[0]
+    .toLowerCase();
+  if (host === "www.rashifal.net") {
+    const proto = String(req.headers["x-forwarded-proto"] || "https").split(",")[0].trim() || "https";
+    res.writeHead(301, { Location: `${proto}://rashifal.net${req.url || "/"}` });
+    return res.end();
+  }
   const url = new URL(req.url || "/", `http://${host}`);
 
   if (await handleApi(req, res, url)) return;

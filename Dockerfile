@@ -18,5 +18,6 @@ COPY server.mjs ./
 COPY server ./server
 COPY lib ./lib
 COPY scripts ./scripts
+COPY src/i18n/indexable.json ./src/i18n/indexable.json
 EXPOSE 80
 CMD ["node", "server.mjs"]

@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "fs";
+import { existsSync, readFileSync, writeFileSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 
@@ -9,7 +9,14 @@ const SIGNS = [
 const GUIDES = ["rashifal-kya-hai", "chandra-rashi-kaise-jane", "aaj-aur-kal-ka-rashifal", "kundli-lagna-chandra", "prem-rashifal"];
 
 // Only locales with genuine copy are listed (src/i18n/indexable.json); the rest are noindex.
-const POLICY = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "src", "i18n", "indexable.json"), "utf8"));
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const POLICY_CANDIDATES = [
+  join(ROOT, "src", "i18n", "indexable.json"),
+  join(ROOT, "dist", "i18n", "indexable.json"),
+];
+const policyPath = POLICY_CANDIDATES.find((p) => existsSync(p));
+if (!policyPath) throw new Error("indexable.json missing; cron sitemap refresh cannot run");
+const POLICY = JSON.parse(readFileSync(policyPath, "utf8"));
 const LOCALES = POLICY.locales;
 const HI_EN_ONLY = POLICY.hiEnOnly.map((r) => new RegExp(r));
 const hasCopy = (locale, path) => locale === "hi" || locale === "en" || !HI_EN_ONLY.some((re) => re.test(path));
