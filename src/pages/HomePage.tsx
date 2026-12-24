@@ -21,6 +21,18 @@ export function HomePage() {
     url: `${canonicalBase}/`,
     description: h.siteJsonLd,
     inLanguage: meta.intl,
+    publisher: {
+      "@type": "Organization",
+      name: "Rashifal.net",
+      url: "https://rashifal.net/",
+      parentOrganization: {
+        "@type": "Organization",
+        name: "GJAM Technologies",
+        url: "https://gjam.in/",
+        founder: { "@type": "Person", name: "Japan Gor", url: "https://gjam.in/founder", sameAs: ["https://x.com/japangor", "https://github.com/japangor"] },
+        sameAs: ["https://www.linkedin.com/company/gjam", "https://play.google.com/store/apps/dev?id=6356826102828277953"],
+      },
+    },
     potentialAction: {
       "@type": "SearchAction",
       target: `https://rashifal.net${path("/rashi-kaise-jane")}?q={search_term_string}`,

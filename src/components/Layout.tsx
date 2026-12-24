@@ -89,6 +89,13 @@ export function Layout() {
       <footer className="hidden md:block border-t border-cosmos-line/60 mt-8 py-8 text-center text-xs text-stone-400 px-4">
         <p>{messages.footer}</p>
         <p className="mt-2">
+          <a href="https://gjam.in/" rel="noopener" className="text-stone-500 hover:text-stone-300">GJAM Technologies</a>
+          {" · "}
+          <a href="https://x.com/japangor" rel="noopener me" className="text-stone-500 hover:text-stone-300">X</a>
+          {" · "}
+          <a href="https://www.linkedin.com/company/gjam" rel="noopener me" className="text-stone-500 hover:text-stone-300">LinkedIn</a>
+        </p>
+        <p className="mt-2">
           <Link to={path("/apps")} className="text-stone-500 hover:text-stone-300">
             {messages.nav.apps ?? "Apps"}
           </Link>
